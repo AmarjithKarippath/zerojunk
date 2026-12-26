@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroJunk: Scan Food, Spot Junk Food, Find Healthy Snacks</title>
+<meta name="description" content="Scan any barcode to see if it's junk food. ZeroJunk flags added sugar, seed oils and dyes like Red 40, then shows healthy snacks and cereals instead.">
+<meta name="theme-color" content="#ED2939">
+<meta property="og:title" content="ZeroJunk: Scan Food, Spot Junk Food, Find Healthy Snacks">
+<meta property="og:description" content="Scan any barcode to see if it's junk food. ZeroJunk flags added sugar, seed oils and dyes like Red 40, then shows healthy snacks and cereals instead.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zerojunk.co/">
+<meta property="og:image" content="https://www.zerojunk.co/assets/icon.svg">
+<link rel="canonical" href="https://www.zerojunk.co/">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/#how">How it works</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link" href="/contact">Contact</a>
+      <a class="btn btn-primary btn-small" href="/#waitlist"><span class="label-long">Join the waiting list</span><span class="label-short">Join waitlist</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Free food scanner · iPhone app coming soon</span>
+      <h1>Scan it. Score it.<br>Skip the junk food.</h1>
+      <p class="lead">Point your phone at any barcode. In a second ZeroJunk tells you if a product is <strong>Good</strong>, <strong>Bad</strong> or <strong>Ugly</strong>, and why: added sugar, seed oils, artificial dyes and additives, in plain English.</p>
+      <div class="hero-waitlist" id="waitlist">
+        <p><strong>Be first to try it.</strong> Join the waiting list and we'll email you when the iPhone app launches.</p>
+        <form class="waitlist" action="/api/waitlist" method="post" data-waitlist-form>
+          <label class="visually-hidden" for="wl-email-hero">Email address</label>
+          <input id="wl-email-hero" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <input type="hidden" name="source" value="hero">
+          <div class="wl-trap" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Join the waiting list</button>
+          <p class="wl-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="cta-row" id="download">
+        <a class="btn btn-secondary" data-download="ios" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span data-download-label>Download on the App Store</span></a>
+      </div>
+      <p class="cta-note" style="margin-top:14px">Free to scan · No ads · No brand can pay for a better score</p>
+    </div>
+    <div class="hero-shots">
+      <figure class="phone phone-back"><img src="/assets/screens/oats.jpg" srcset="/assets/screens/oats-320.jpg 320w, /assets/screens/oats-460.jpg 460w, /assets/screens/oats.jpg 598w" sizes="(max-width: 860px) 182px, 217px" decoding="async" width="598" height="1300" alt="ZeroJunk app: Quaker Old Fashioned Oats scored Good, 89 out of 100, low in sugar and high in fibre."></figure>
+      <figure class="phone phone-front"><img src="/assets/screens/nutella.jpg" srcset="/assets/screens/nutella-320.jpg 320w, /assets/screens/nutella-460.jpg 460w, /assets/screens/nutella.jpg 598w" sizes="(max-width: 860px) 212px, 252px" decoding="async" fetchpriority="high" width="598" height="1300" alt="ZeroJunk app: Nutella scored Ugly, 32 out of 100, flagged for high sugar, high saturated fat and palm oil."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="indep-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="indep-title">100% independent. Zero paid scores.</h2>
+      <p>The only thing that changes a score is what's on the label.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/></svg></div>
+        <h3>Brands can't buy a score</h3>
+        <p>Every product is rated by the same public method, whoever makes it.</p>
+      </article>
+      <article class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></div>
+        <h3>No ads, ever</h3>
+        <p>We never sell ad space inside the app, so nobody is paying to be on your screen.</p>
+      </article>
+      <article class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-2 12H5L3 7Z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></div>
+        <h3>Honest funding</h3>
+        <p>An optional premium plan and, later, our own store. Store products must score Good first. Same rules for our own shelf.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="score-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="score-title">Every product gets one of three scores</h2>
+      <p>Good, Bad or Ugly, out of 100, with every reason spelled out.</p>
+    </div>
+    <div class="score-grid">
+      <article class="score-card good"><img class="score-shot" src="/assets/screens/score-oats.jpg" srcset="/assets/screens/score-oats-450.jpg 450w, /assets/screens/score-oats-675.jpg 675w, /assets/screens/score-oats.jpg 900w" sizes="(max-width: 760px) calc(100vw - 92px), 300px" decoding="async" width="900" height="599" loading="lazy" alt="Quaker oats scored Good, 89 out of 100, in the ZeroJunk app."><h3>Good</h3><span class="range">70–100</span><p>Real, whole-food ingredients. Little or no added sugar. No worrying additives.</p></article>
+      <article class="score-card bad"><img class="score-shot" src="/assets/screens/score-cheerios.jpg" srcset="/assets/screens/score-cheerios-450.jpg 450w, /assets/screens/score-cheerios-675.jpg 675w, /assets/screens/score-cheerios.jpg 900w" sizes="(max-width: 760px) calc(100vw - 92px), 300px" decoding="async" width="900" height="599" loading="lazy" alt="Cheerios scored Bad, 58 out of 100, in the ZeroJunk app."><h3>Bad</h3><span class="range">40–69</span><p>Okay now and then, but too much sugar or salt, or a few additives worth knowing about.</p></article>
+      <article class="score-card ugly"><img class="score-shot" src="/assets/screens/score-cola.jpg" srcset="/assets/screens/score-cola-450.jpg 450w, /assets/screens/score-cola-675.jpg 675w, /assets/screens/score-cola.jpg 900w" sizes="(max-width: 760px) calc(100vw - 92px), 300px" decoding="async" width="900" height="599" loading="lazy" alt="Coca-Cola Original scored Ugly, 23 out of 100, in the ZeroJunk app."><h3>Ugly</h3><span class="range">0–39</span><p>Ultra-processed junk food: high added sugar, seed oils, artificial dyes or several risky additives.</p></article>
+    </div>
+    <div class="split">
+    <ul class="check-list">
+      <li><strong>Added sugar.</strong> Hidden sugars under 50+ names, from cane juice to maltodextrin.</li>
+      <li><strong>Seed oils.</strong> Sunflower, soybean, canola and other refined oils, flagged on every label.</li>
+      <li><strong>Artificial dyes.</strong> Including Red 40 Lake, Yellow 5 and Blue 1.</li>
+      <li><strong>Additives and preservatives.</strong> Each one rated by risk level, with sources.</li>
+      <li><strong>Sweeteners.</strong> Sugar alcohols such as xylitol and other artificial sweeteners.</li>
+      <li><strong>Processing level.</strong> How far the food is from whole-food ingredients.</li>
+    </ul>
+    <figure class="phone phone-solo"><img src="/assets/screens/poptarts-concerns.jpg" srcset="/assets/screens/poptarts-concerns-320.jpg 320w, /assets/screens/poptarts-concerns-460.jpg 460w, /assets/screens/poptarts-concerns.jpg 598w" sizes="232px" decoding="async" width="598" height="1300" loading="lazy" alt="ZeroJunk app: Pop-Tarts Frosted Brown Sugar Cinnamon scored Ugly, 19, with a list of concerns: high sugar, ammonia caramel, TBHQ and palm oil."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="bars-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="bars-title">See the bars behind every score</h2>
+      <p>Every score breaks down into nutrition, ingredients, processing and a clean bonus. Nutrients use the UK traffic-light thresholds, with each bar showing the share of your daily intake in 100 g.</p>
+    </div>
+    <ul class="bar-legend" aria-label="Bar colours">
+      <li><span class="swatch good"></span>Good · Low</li>
+      <li><span class="swatch bad"></span>Bad · Medium</li>
+      <li><span class="swatch ugly"></span>Ugly · High</li>
+    </ul>
+    <div class="shot-pair">
+      <figure class="shot-card"><img src="/assets/screens/breakdown.jpg" srcset="/assets/screens/breakdown-450.jpg 450w, /assets/screens/breakdown-675.jpg 675w, /assets/screens/breakdown.jpg 900w" sizes="(max-width: 760px) calc(100vw - 72px), 480px" decoding="async" width="900" height="839" loading="lazy" alt="How the score is made for Nutella: nutrition 16, ingredients 75, processing 15, clean bonus 0, shown as coloured bars."></figure>
+      <figure class="shot-card"><img src="/assets/screens/nutrition.jpg" srcset="/assets/screens/nutrition-450.jpg 450w, /assets/screens/nutrition-675.jpg 675w, /assets/screens/nutrition.jpg 900w" sizes="(max-width: 760px) calc(100vw - 72px), 480px" decoding="async" width="900" height="791" loading="lazy" alt="Nutella nutrition per 100 g: energy, sugars and saturated fat marked High in red, salt Low in green."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="swap-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="swap-title">Every Ugly comes with a Good swap</h2>
+      <p>Scan something Ugly and ZeroJunk shows a cleaner product from the same aisle, right away.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Healthy cereal</h3>
+        <img class="swap-img" decoding="async" src="/assets/swaps/cereal.svg" width="420" height="220" loading="lazy" alt="Swap a neon, dyed kids' cereal (Ugly) for whole grain O's with no added sugar (Good). Example products with made-up brands.">
+        <p>Find healthy cereal brands with under 5 g of added sugar.</p>
+      </article>
+      <article class="card">
+        <h3>Healthy sweet snacks</h3>
+        <img class="swap-img" decoding="async" src="/assets/swaps/sweet-snacks.svg" width="420" height="220" loading="lazy" alt="Swap a king-size caramel candy bar (Ugly) for a fruit and nut bar (Good). Example products with made-up brands.">
+        <p>Low sugar granola, no sugar added peanut butter and low sugar desserts that really score Good.</p>
+      </article>
+      <article class="card">
+        <h3>Healthy salty snacks</h3>
+        <img class="swap-img" decoding="async" src="/assets/swaps/salty-snacks.svg" width="420" height="220" loading="lazy" alt="Swap dyed extreme-heat rolled chips (Ugly) for sea salt kettle chips cooked in olive oil (Good). Example products with made-up brands.">
+        <p>Sugar free snacks and crunchy swaps without seed oils or dyes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="life-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="life-title">Healthy snacks for every moment</h2>
+      <p>Filters that match how you actually shop.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Healthy snacks for work</h3><p>Scan the office vending machine or plan your desk drawer in a minute.</p></li>
+      <li><h3>Healthy snacks for kids</h3><p>Hide anything with artificial dyes. Great for healthy toddler snacks and lunchboxes.</p></li>
+      <li><h3>Heart healthy &amp; high protein</h3><p>Sort by sodium, saturated fat and protein. Find bars that aren't candy in disguise.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="clean-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="clean-title">What is clean eating?</h2>
+      <p>Clean eating means choosing food that's as close to its natural state as possible: whole ingredients, little added sugar and few additives. ZeroJunk turns that into a score you can check in the aisle.</p>
+    </div>
+    <div class="split">
+    <div class="promise">
+      <div class="icon-badge" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-16 15"/><path d="M5 21 13 13"/></svg></div>
+      <p><strong>Build your clean eating food list as you shop.</strong><br>Every scan is saved with its score, so you can see at a glance what to buy again and what to swap.</p>
+    </div>
+    <figure class="phone phone-solo"><img src="/assets/screens/history.jpg" srcset="/assets/screens/history-320.jpg 320w, /assets/screens/history-460.jpg 460w, /assets/screens/history.jpg 598w" sizes="232px" decoding="async" width="598" height="1300" loading="lazy" alt="ZeroJunk app scan history: Nutella 32, oats 89, Pop-Tarts 19, Cheerios 58, Coca-Cola 23, pistachios 68 and skyr 90."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="store-title">
+  <div class="container">
+    <div class="store-band">
+      <div>
+        <h2 id="store-title">Coming soon: the ZeroJunk Store</h2>
+        <p>A curated shop of products that pass our own test: organic where possible, low or no added sugar, no artificial dyes and minimal additives. Scan it, then buy it, in one app.</p>
+      </div>
+      <div class="cta-row" style="margin-top:0"><a class="btn btn-primary" data-waitlist href="/contact">Join the waitlist</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="narrow">
+    <h2 id="faq-title">Questions people ask</h2>
+    <div class="faq">
+      <details><summary>Is sunflower oil bad for you?</summary><p>Sunflower oil is a refined seed oil high in omega-6 fats. A little in home cooking is fine for most people, but it's in a huge share of ultra-processed food. ZeroJunk flags it on every label so you can decide.</p></details>
+      <details><summary>Is vegetable oil bad for you?</summary><p>“Vegetable oil” usually means a blend of refined seed oils such as soybean, canola or corn. Like sunflower oil, it's a sign of heavy processing, and it's on our list of seed oils to avoid in everyday snacks.</p></details>
+      <details><summary>Is palm oil bad for you?</summary><p>Palm oil is high in saturated fat and common in snacks, spreads and baked goods. ZeroJunk lowers a product's score when refined palm oil is a main ingredient.</p></details>
+      <details><summary>What is Red 40 Lake?</summary><p>Red 40 Lake is a synthetic red dye (Allura Red AC) bound to aluminum so it doesn't dissolve in water. It's common in candy, chips and cereal, and ZeroJunk flags it wherever it appears.</p></details>
+      <details><summary>Is cereal healthy?</summary><p>Some are, many aren't. Most breakfast cereals are high in added sugar and some use artificial dyes. Scan yours: ZeroJunk shows its score and suggests a healthy cereal if it's Ugly.</p></details>
+      <details><summary>Is cornstarch bad for you?</summary><p>Cornstarch is a refined carbohydrate with almost no nutrients. A little as a thickener is fine, but it adds to a product's processing level in our score.</p></details>
+      <details><summary>Is microwave popcorn bad for you?</summary><p>It depends on the brand. Many contain artificial butter flavoring, palm oil and a lot of salt. Scan the box to see its score, or swap for plain kernels.</p></details>
+      <details><summary>Is ramen bad for you?</summary><p>Instant ramen is usually high in sodium and refined oil, often with additives such as TBHQ. Fresh ramen made with whole ingredients is a different story. Scan the pack to know.</p></details>
+      <details><summary>Is ZeroJunk free?</summary><p>Yes. Scanning, scores and your 20 most recent History items are free, with no ads. ZeroJunk Lifetime, a one-time purchase with no subscription, unlocks unlimited History.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" aria-labelledby="final-title">
+  <div class="container">
+    <img src="/assets/icon.svg" alt="ZeroJunk app icon" width="96" height="96">
+    <h2 id="final-title">Stop guessing in the snack aisle</h2>
+    <p class="lead" style="margin-inline:auto">Coming soon to iPhone. Join the waiting list and be first to try it.</p>
+    <form class="waitlist" action="/api/waitlist" method="post" data-waitlist-form>
+          <label class="visually-hidden" for="wl-email-footer">Email address</label>
+          <input id="wl-email-footer" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <input type="hidden" name="source" value="footer">
+          <div class="wl-trap" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Join the waiting list</button>
+          <p class="wl-status" role="status" aria-live="polite"></p>
+        </form>
+  </div>
+</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is sunflower oil bad for you?","acceptedAnswer":{"@type":"Answer","text":"Sunflower oil is a refined seed oil high in omega-6 fats. A little in home cooking is fine for most people, but it's in a huge share of ultra-processed food. ZeroJunk flags it on every label so you can decide."}},{"@type":"Question","name":"Is vegetable oil bad for you?","acceptedAnswer":{"@type":"Answer","text":"\u201cVegetable oil\u201d usually means a blend of refined seed oils such as soybean, canola or corn. Like sunflower oil, it's a sign of heavy processing, and it's on our list of seed oils to avoid in everyday snacks."}},{"@type":"Question","name":"Is palm oil bad for you?","acceptedAnswer":{"@type":"Answer","text":"Palm oil is high in saturated fat and common in snacks, spreads and baked goods. ZeroJunk lowers a product's score when refined palm oil is a main ingredient."}},{"@type":"Question","name":"What is Red 40 Lake?","acceptedAnswer":{"@type":"Answer","text":"Red 40 Lake is a synthetic red dye (Allura Red AC) bound to aluminum so it doesn't dissolve in water. It's common in candy, chips and cereal, and ZeroJunk flags it wherever it appears."}},{"@type":"Question","name":"Is cereal healthy?","acceptedAnswer":{"@type":"Answer","text":"Some are, many aren't. Most breakfast cereals are high in added sugar and some use artificial dyes. Scan yours: ZeroJunk shows its score and suggests a healthy cereal if it's Ugly."}},{"@type":"Question","name":"Is cornstarch bad for you?","acceptedAnswer":{"@type":"Answer","text":"Cornstarch is a refined carbohydrate with almost no nutrients. A little as a thickener is fine, but it adds to a product's processing level in our score."}},{"@type":"Question","name":"Is microwave popcorn bad for you?","acceptedAnswer":{"@type":"Answer","text":"It depends on the brand. Many contain artificial butter flavoring, palm oil and a lot of salt. Scan the box to see its score, or swap for plain kernels."}},{"@type":"Question","name":"Is ramen bad for you?","acceptedAnswer":{"@type":"Answer","text":"Instant ramen is usually high in sodium and refined oil, often with additives such as TBHQ. Fresh ramen made with whole ingredients is a different story. Scan the pack to know."}},{"@type":"Question","name":"Is ZeroJunk free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Scanning, scores and your 20 most recent History items are free, with no ads. ZeroJunk Lifetime, a one-time purchase with no subscription, unlocks unlimited History."}}]}</script>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="/" style="color:#fff"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+      <ul class="footer-links">
+        <li><a href="/ingredient-checker">Ingredient checker</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/cookies">Cookie policy</a></li>
+        <li><button type="button" class="link-button" data-open-cookie-settings>Manage cookies</button></li>
+      </ul>
+    </div>
+    <p class="disclaimer">ZeroJunk scores are general information to help you compare packaged foods. They aren't medical or dietary advice. If you have allergies or a health condition, always read the product label and follow your doctor's advice.<br>
+    App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. © <span data-year>2026</span> ZeroJunk.</p>
+  </div>
+</footer>
+<script defer src="/assets/site-config.js"></script>
+<script defer src="/assets/site.js"></script>
+<script defer src="/assets/cookies.js"></script>
+</body>
+</html>

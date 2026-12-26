@@ -1,0 +1,9 @@
+# Not part of the public site
+wrangler.jsonc
+README.md
+.assetsignore
+.wrangler
+worker.js
+server
+.dev.vars
+*.sql

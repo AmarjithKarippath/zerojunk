@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZeroJunk admin</title>
+<style>
+  :root {
+    --brand: #ED2939; --brand-soft: #FDE8EA;
+    --good: #1F9D5B; --bad: #E8952B; --ugly: #B3121F;
+    --bg: #F6F6F7; --card: #FFFFFF; --ink: #17171A; --ink-2: #5B5B66; --ink-3: #8E8E99;
+    --line: #E6E6EA; --track: #EEEEF1; --bar: #ED2939;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111114; --card: #1C1C21; --ink: #F2F2F5; --ink-2: #B4B4BF; --ink-3: #85858F;
+      --line: #2E2E35; --track: #2A2A30; --bar: #FF5A66; --brand-soft: #3A1A1E;
+      --good: #3CC27A; --bad: #F2A443; --ugly: #F0525F;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+           padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+  .logo i { width: 28px; height: 28px; border-radius: 7px; background: var(--brand); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 16px; }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .seg { display: inline-flex; background: var(--track); border-radius: 9px; padding: 2px; }
+  .seg button { border: 0; background: none; padding: 6px 11px; border-radius: 7px; font: inherit; color: var(--ink-2); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 6px 12px; border-radius: 8px; font: inherit; cursor: pointer; text-decoration: none; }
+  .btn:hover { border-color: var(--ink-3); }
+  main { max-width: 1240px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+  h2 { font-size: 15px; margin: 0 0 12px; }
+  .story { font-size: 18px; line-height: 1.5; margin: 0; }
+  .story b { color: var(--brand); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile .label { color: var(--ink-2); font-size: 13px; }
+  .tile .value { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .sub { color: var(--ink-3); font-size: 12px; }
+  .tile.hero { border-color: var(--brand); background: linear-gradient(0deg, var(--card), var(--card)) padding-box; box-shadow: inset 4px 0 0 var(--brand); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .mini h3 { margin: 0; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  .mini .big { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  svg text { fill: var(--ink-3); font-size: 10px; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--card); padding: 6px 9px; border-radius: 7px; font-size: 12px; white-space: nowrap; z-index: 20; display: none; }
+  .stack { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; background: var(--track); margin: 6px 0 12px; }
+  .stack span { display: block; height: 100%; transition: flex-grow .6s cubic-bezier(.2,.8,.2,1); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--ink-3); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.click { cursor: pointer; }
+  tr.click:hover td { background: var(--track); }
+  .scroll { overflow-x: auto; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--track); white-space: nowrap; }
+  .pill::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--ink-3)); margin-right: 5px; vertical-align: 1px; }
+  .muted { color: var(--ink-3); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  input[type=search] { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); width: 260px; }
+  details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; margin-top: 10px; }
+  .empty { color: var(--ink-3); padding: 20px 0; text-align: center; }
+  .error { background: var(--brand-soft); color: var(--ink); border-radius: 10px; padding: 12px 14px; }
+  dialog { border: 0; border-radius: 16px; padding: 0; width: min(1000px, 96vw); max-height: 92vh; background: var(--bg); color: var(--ink); }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  .dlg-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .dlg-body { padding: 20px; display: grid; gap: 16px; }
+  .cats { color: var(--ink-3); font-size: 12px; }
+  .type { font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>✓</i> ZeroJunk impact</div>
+  <div class="controls">
+    <div class="seg" id="range" role="group" aria-label="Time range">
+      <button data-r="7d">7 days</button><button data-r="30d">30 days</button><button data-r="90d">90 days</button><button data-r="365d">1 year</button><button data-r="all" aria-pressed="true">All time</button>
+    </div>
+    <a class="btn" id="export" href="/admin/export/events.csv?range=all">Export CSV</a>
+  </div>
+</header>
+
+<main>
+  <div id="error" class="error" hidden></div>
+
+  <section class="card"><p class="story" id="story">Loading…</p></section>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="card">
+    <h2>Week by week</h2>
+    <div class="grid3" id="weekly"></div>
+    <details><summary>Show as a table</summary><div class="scroll" id="weeklyTable"></div></details>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>What people bought</h2>
+      <div id="verdicts"></div>
+    </div>
+    <div class="card">
+      <h2>Swaps to a better product</h2>
+      <div class="scroll" id="swaps"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Shares <span class="muted">(score cards people sent to friends and social media: word of mouth)</span></h2>
+    <div class="grid2" style="margin-top:8px">
+      <div class="scroll" id="shareCards"></div>
+      <div class="scroll" id="shareChannels"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Most rejected products <span class="muted">(put back after scanning)</span></h2>
+    <div class="scroll" id="rejected"></div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+      <h2 style="margin:0">Missing products <span class="muted">(barcodes not in Open Food Facts yet: add these first)</span></h2>
+      <a class="btn" id="missingExport" href="/admin/export/missing.csv?range=all">Export CSV</a>
+    </div>
+    <div class="scroll" id="missing"></div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+      <h2 style="margin:0">Users</h2>
+      <input type="search" id="q" placeholder="Search id or email">
+    </div>
+    <div class="scroll" id="users"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <div class="dlg-head">
+    <div><strong id="dlgTitle">User</strong><div class="muted mono" id="dlgSub"></div></div>
+    <div class="controls"><a class="btn" id="dlgExport" href="#">Export CSV</a><button class="btn" id="dlgClose">Close</button></div>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const VERDICT = { good: ["Good", "var(--good)"], bad: ["Bad", "var(--bad)"], ugly: ["Ugly", "var(--ugly)"] };
+const TYPE = { scan: "Scanned", bought: "Bought", put_back: "Put back", swap: "Swapped", not_found: "Not found" };
+let range = "all";
+
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const n = (v) => Number(v || 0).toLocaleString("en-GB");
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const date = (iso) => iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+const time = (iso) => iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+const pill = (v) => v && VERDICT[v] ? `<span class="pill" style="--c:${VERDICT[v][1]}">${VERDICT[v][0]}</span>` : `<span class="muted">–</span>`;
+const product = (name, brand, barcode) => `${esc(name || "Unknown product")}${brand ? ` <span class="muted">· ${esc(brand)}</span>` : ""}<div class="muted mono">${esc(barcode)}</div>`;
+const nutr = (json) => {
+  try {
+    const v = JSON.parse(json || "{}"), parts = [];
+    if (v.energyKcal != null) parts.push(`${v.energyKcal} kcal`);
+    for (const [k, label] of [["sugars", "sugars"], ["saturatedFat", "sat fat"], ["salt", "salt"], ["fiber", "fibre"], ["protein", "protein"]])
+      if (v[k] != null) parts.push(`${label} ${v[k]} g`);
+    return parts.length ? "Per 100 g: " + parts.join(" · ") : "";
+  } catch { return ""; }
+};
+const cats = (json) => {
+  try { return JSON.parse(json || "[]").slice(-3).map((c) => c.replace(/^\w\w:/, "").replace(/-/g, " ")).join(" · "); } catch { return ""; }
+};
+
+async function get(path) {
+  const res = await fetch(path, { headers: { Accept: "application/json" } });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
+  return body;
+}
+
+function table(cols, rows, onClick) {
+  if (!rows.length) return `<div class="empty">Nothing here yet.</div>`;
+  const head = cols.map((c) => `<th class="${c.num ? "num" : ""}">${c.label}</th>`).join("");
+  const body = rows.map((r, i) => `<tr${onClick ? ` class="click" data-i="${i}"` : ""}>${cols.map((c) => `<td class="${c.num ? "num" : ""}">${c.cell(r)}</td>`).join("")}</tr>`).join("");
+  return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+// One single-series bar chart per measure (small multiples: the three counts differ in scale).
+function bars(title, total, rows, key, color) {
+  const W = 300, H = 120, pad = 18, max = Math.max(1, ...rows.map((r) => r[key] || 0));
+  const bw = rows.length ? Math.max(2, Math.min(28, (W - 4) / rows.length - 2)) : 0;
+  const step = rows.length ? (W - 4) / rows.length : 0;
+  const marks = rows.map((r, i) => {
+    const v = r[key] || 0, h = Math.max(v ? 3 : 0, (v / max) * (H - pad - 6));
+    const x = 2 + i * step + (step - bw) / 2, y = H - pad - h;
+    return `<g class="hit" data-tip="${esc(`Week of ${date(r.week)}: ${n(v)} ${title.toLowerCase()}`)}">
+      <rect x="${x - (step - bw) / 2}" y="0" width="${step}" height="${H - pad}" fill="transparent"/>
+      <path d="M${x},${H - pad} v${-(h - Math.min(4, h / 2))} q0,-${Math.min(4, h / 2)} ${Math.min(4, bw / 2)},-${Math.min(4, h / 2)} h${bw - 2 * Math.min(4, bw / 2)} q${Math.min(4, bw / 2)},0 ${Math.min(4, bw / 2)},${Math.min(4, h / 2)} v${h - Math.min(4, h / 2)} z" fill="${color}"/>
+    </g>`;
+  }).join("");
+  const first = rows[0] ? `<text x="2" y="${H - 4}">${esc(date(rows[0].week))}</text>` : "";
+  const last = rows.length > 1 ? `<text x="${W - 2}" y="${H - 4}" text-anchor="end">${esc(date(rows.at(-1).week))}</text>` : "";
+  return `<div class="mini"><h3>${title}</h3><div class="big">${n(total)}</div>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)} per week">
+      <line x1="0" x2="${W}" y1="${H - pad}" y2="${H - pad}" stroke="var(--line)"/>${marks}${first}${last}
+    </svg></div>`;
+}
+
+function wireTips(root) {
+  const tip = $("#tip");
+  root.querySelectorAll("[data-tip]").forEach((el) => {
+    el.addEventListener("mousemove", (e) => { tip.textContent = el.dataset.tip; tip.style.display = "block"; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY - 34 + "px"; });
+    el.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+}
+
+async function loadSummary() {
+  const s = await get(`/admin/api/summary?range=${range}`);
+  const t = s.totals, b = s.boughtByVerdict;
+  const boughtAll = (b.good || 0) + (b.bad || 0) + (b.ugly || 0);
+  const when = range === "all" ? "Since launch" : `In the last ${$(`#range [data-r="${range}"]`).textContent}`;
+
+  $("#story").innerHTML = t.scans
+    ? `${when}, <b>${n(t.activeUsers)}</b> people scanned <b>${n(t.scans)}</b> products, put back <b>${n(t.putBacks)}</b> junk products on the shelf and swapped to a healthier one <b>${n(t.swaps)}</b> times. <b>${pct(b.good || 0, boughtAll)}%</b> of what they bought scored Good.${t.shares ? ` They shared ZeroJunk score cards with friends <b>${n(t.shares)}</b> times.` : ""}`
+    : `No data in this period yet. Numbers appear once people who said yes to “Share stats” start scanning.`;
+
+  const tile = (label, value, sub, hero) => `<div class="card tile${hero ? " hero" : ""}"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`;
+  $("#tiles").innerHTML = [
+    tile("Junk rejected", n(t.putBacks), "Bad or Ugly products put back", true),
+    tile("Swaps to Good", n(t.swaps), `${pct(t.swaps, t.putBacks)}% of rejections led to a swap`, true),
+    tile("Total scans", n(t.scans), `${n(t.products)} different products`),
+    tile("Products bought", n(t.bought), `${pct(b.good || 0, boughtAll)}% Good`),
+    tile("Active users", n(t.activeUsers), `${n(t.newUsers)} new · ${n(t.users)} all time`),
+    tile("Reachable by email", n(t.withEmail), `${pct(t.withEmail, t.users)}% of users`),
+    tile("Shares", n(t.shares), `by ${n(t.sharers)} ${t.sharers === 1 ? "person" : "people"} · ${pct(t.sharers, t.activeUsers)}% of active users`, true),
+    tile("Missing products", n(t.missing), "Barcodes not in the database"),
+  ].join("");
+
+  $("#weekly").innerHTML = s.weekly.length
+    ? bars("Scans", t.scans, s.weekly, "scans", "var(--bar)") + bars("Put backs", t.putBacks, s.weekly, "putBacks", "var(--bar)") + bars("Swaps", t.swaps, s.weekly, "swaps", "var(--bar)")
+    : `<div class="empty">No weeks with data yet.</div>`;
+  wireTips($("#weekly"));
+  $("#weeklyTable").innerHTML = table([
+    { label: "Week of", cell: (r) => date(r.week) },
+    { label: "Scans", num: 1, cell: (r) => n(r.scans) },
+    { label: "Put backs", num: 1, cell: (r) => n(r.putBacks) },
+    { label: "Swaps", num: 1, cell: (r) => n(r.swaps) },
+  ], s.weekly);
+
+  $("#verdicts").innerHTML = boughtAll
+    ? `<div class="stack" role="img" aria-label="Bought by verdict">${["good", "bad", "ugly"].map((v) => `<span data-tip="${VERDICT[v][0]}: ${n(b[v])} (${pct(b[v] || 0, boughtAll)}%)" style="flex-grow:${b[v] || 0};background:${VERDICT[v][1]}"></span>`).join("")}</div>
+       <div class="legend">${["good", "bad", "ugly"].map((v) => `<span style="--c:${VERDICT[v][1]}">${VERDICT[v][0]} <b>${n(b[v])}</b> <span class="muted">${pct(b[v] || 0, boughtAll)}%</span></span>`).join("")}</div>`
+    : `<div class="empty">Nothing bought yet.</div>`;
+  wireTips($("#verdicts"));
+
+  $("#swaps").innerHTML = table([
+    { label: "Put back", cell: (r) => `${esc(r.fromName || r.fromBarcode)} ${r.fromScore != null ? `<span class="muted">${r.fromScore}</span>` : ""}` },
+    { label: "Bought instead", cell: (r) => `${esc(r.toName || r.barcode)} ${r.toScore != null ? `<span class="muted">${r.toScore}</span>` : ""}` },
+    { label: "Times", num: 1, cell: (r) => n(r.n) },
+  ], s.topSwaps);
+
+  const CARD = { warn: "Warned a friend (Bad/Ugly result)", recommend: "Recommended a Good product", swap: "Shared a swap", month: "Shared their month" };
+  const CHANNEL = { whatsapp: "WhatsApp", messages: "Messages", instagram: "Instagram", facebook: "Facebook", messenger: "Messenger",
+    x: "X", telegram: "Telegram", snapchat: "Snapchat", threads: "Threads", tiktok: "TikTok", linkedin: "LinkedIn", pinterest: "Pinterest",
+    mail: "Email", save_image: "Saved the image", copy: "Copied", airdrop: "AirDrop", slack: "Slack", discord: "Discord", reddit: "Reddit", other: "Other apps" };
+  $("#shareCards").innerHTML = table([
+    { label: "Card", cell: (r) => esc(CARD[r.card] || r.card) },
+    { label: "Shares", num: 1, cell: (r) => n(r.n) },
+  ], s.sharesByCard || []);
+  $("#shareChannels").innerHTML = table([
+    { label: "Sent to", cell: (r) => esc(CHANNEL[r.channel] || r.channel || "Other apps") },
+    { label: "Shares", num: 1, cell: (r) => n(r.n) },
+  ], s.sharesByChannel || []);
+
+  $("#missing").innerHTML = table([
+    { label: "Barcode", cell: (r) => `<span class="mono">${esc(r.barcode)}</span> <a class="muted" href="https://world.openfoodfacts.org/product/${esc(r.barcode)}" target="_blank" rel="noopener">check ↗</a>` },
+    { label: "Times scanned", num: 1, cell: (r) => n(r.n) },
+    { label: "People", num: 1, cell: (r) => n(r.people) },
+    { label: "First seen", cell: (r) => date(r.firstAt) },
+    { label: "Last seen", cell: (r) => date(r.lastAt) },
+    { label: "Added by users", cell: (r) => r.submissions ? `${esc(r.name || "Unnamed")}${r.brand ? ` <span class="muted">· ${esc(r.brand)}</span>` : ""} ${pill(r.verdict)}
+        <details><summary>${n(r.submissions)} submission${r.submissions > 1 ? "s" : ""} · score ${r.score ?? "–"}</summary>
+        <div class="cats">${esc(r.quantity || "")}${r.isDrink ? " · drink" : ""}</div>
+        <div style="max-width:420px;font-size:12px;margin-top:4px">${esc(r.ingredients || "No ingredients given")}</div>
+        <div class="cats">${esc(nutr(r.nutrients))}</div></details>` : `<span class="muted">–</span>` },
+    { label: "Status", cell: (r) => (r.found ? "Added since" : `<span class="muted">Still missing</span>`) },
+  ], s.missing);
+
+  $("#rejected").innerHTML = table([
+    { label: "Product", cell: (r) => product(r.name, r.brand, r.barcode) },
+    { label: "Score", num: 1, cell: (r) => r.score ?? "–" },
+    { label: "Verdict", cell: (r) => pill(r.verdict) },
+    { label: "Put back", num: 1, cell: (r) => n(r.n) },
+    { label: "People", num: 1, cell: (r) => n(r.people) },
+  ], s.topRejected);
+}
+
+let userRows = [];
+async function loadUsers() {
+  const { users } = await get(`/admin/api/users?range=${range}&q=${encodeURIComponent($("#q").value)}`);
+  userRows = users;
+  $("#users").innerHTML = table([
+    { label: "User", cell: (u) => `${u.email ? esc(u.email) : `<span class="muted">No email</span>`}<div class="muted mono">${esc(u.id.slice(0, 8))}</div>` },
+    { label: "Last seen", cell: (u) => date(u.lastSeen) },
+    { label: "Scans", num: 1, cell: (u) => n(u.scans) },
+    { label: "Bought", num: 1, cell: (u) => n(u.bought) },
+    { label: "Good share", num: 1, cell: (u) => (u.bought ? pct(u.boughtGood, u.bought) + "%" : "–") },
+    { label: "Junk bought", num: 1, cell: (u) => n(u.boughtJunk) },
+    { label: "Put back", num: 1, cell: (u) => n(u.putBacks) },
+    { label: "Swaps", num: 1, cell: (u) => n(u.swaps) },
+    { label: "Shares", num: 1, cell: (u) => n(u.shares) },
+  ], users, true);
+  $("#users").querySelectorAll("tr.click").forEach((tr) => tr.addEventListener("click", () => openUser(userRows[tr.dataset.i].id)));
+}
+
+async function openUser(id) {
+  const dlg = $("#dlg");
+  $("#dlgBody").innerHTML = `<div class="empty">Loading…</div>`;
+  dlg.showModal();
+  try {
+    const d = await get(`/admin/api/users/${id}`);
+    const u = d.user, ev = d.events;
+    const count = (type) => ev.filter((e) => e.type === type).length;
+    const bought = ev.filter((e) => e.type === "bought");
+    const good = bought.filter((e) => e.verdict === "good").length;
+    $("#dlgTitle").textContent = u.email || "Anonymous user";
+    $("#dlgSub").textContent = `${u.id} · since ${date(u.firstSeen)} · app ${u.appVersion || "?"}${u.email ? (u.marketingOk ? " · OK to email offers" : " · no offers") : ""}`;
+    $("#dlgExport").href = `/admin/export/events.csv?range=all&user=${u.id}`;
+    const tile = (label, value) => `<div class="card tile"><div class="label">${label}</div><div class="value">${value}</div></div>`;
+    $("#dlgBody").innerHTML = `
+      <div class="tiles">${tile("Scans", n(count("scan")))}${tile("Bought", n(bought.length))}${tile("Good share", bought.length ? pct(good, bought.length) + "%" : "–")}${tile("Put back", n(count("put_back")))}${tile("Swaps", n(count("swap")))}</div>
+      <div class="card"><h2>Junk they still buy <span class="muted">(alternatives to source for this person)</span></h2><div class="scroll">${table([
+        { label: "Product", cell: (r) => product(r.name, r.brand, r.barcode) + `<div class="cats">${esc(cats(r.categories))}</div>` },
+        { label: "Size", cell: (r) => esc(r.quantity || "") },
+        { label: "Score", num: 1, cell: (r) => r.score ?? "–" },
+        { label: "Verdict", cell: (r) => pill(r.verdict) },
+        { label: "Times", num: 1, cell: (r) => n(r.n) },
+        { label: "Last", cell: (r) => date(r.lastAt) },
+      ], d.junkBought)}</div></div>
+      <div class="card"><h2>Products they rejected</h2><div class="scroll">${table([
+        { label: "Product", cell: (r) => product(r.name, r.brand, r.barcode) + `<div class="cats">${esc(cats(r.categories))}</div>` },
+        { label: "Score", num: 1, cell: (r) => r.score ?? "–" },
+        { label: "Verdict", cell: (r) => pill(r.verdict) },
+        { label: "Times", num: 1, cell: (r) => n(r.n) },
+        { label: "Swapped?", cell: (r) => (r.swapped ? "Yes" : `<span class="muted">Not yet</span>`) },
+      ], d.rejected)}</div></div>
+      <div class="card"><h2>Everything, newest first</h2><div class="scroll">${table([
+        { label: "When", cell: (e) => time(e.at) },
+        { label: "Action", cell: (e) => `<span class="type">${TYPE[e.type] || esc(e.type)}</span>${e.type === "swap" ? `<div class="muted">instead of ${esc(e.fromName || e.fromBarcode)}</div>` : ""}` },
+        { label: "Product", cell: (e) => product(e.name, e.brand, e.barcode) },
+        { label: "Score", num: 1, cell: (e) => e.score ?? "–" },
+        { label: "Verdict", cell: (e) => pill(e.verdict) },
+      ], ev)}</div></div>`;
+  } catch (err) {
+    $("#dlgBody").innerHTML = `<div class="error">${esc(err.message)}</div>`;
+  }
+}
+
+async function refresh() {
+  $("#error").hidden = true;
+  $("#export").href = `/admin/export/events.csv?range=${range}`;
+  $("#missingExport").href = `/admin/export/missing.csv?range=${range}`;
+  try {
+    await Promise.all([loadSummary(), loadUsers()]);
+  } catch (err) {
+    $("#error").hidden = false;
+    $("#error").textContent = err.message;
+  }
+}
+
+$("#range").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  range = b.dataset.r;
+  $("#range").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  refresh();
+});
+let qTimer;
+$("#q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(() => loadUsers().catch(() => {}), 250); });
+$("#dlgClose").addEventListener("click", () => $("#dlg").close());
+refresh();
+</script>
+</body>
+</html>

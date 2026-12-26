@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" role="img" aria-label="Swap CHOC-O-RAMA, a king-size candy bar (Ugly), for a Hedgerow fruit and nut bar with five ingredients (Good). Brands are made up.">
+<defs>
+  <radialGradient id="sweet-snacks-shadow"><stop offset="0" stop-color="#2B1114" stop-opacity="0.28"/><stop offset="1" stop-color="#2B1114" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sweet-snacks-ugly-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1EF"/><stop offset="1" stop-color="#FFDCD7"/></linearGradient>
+  <linearGradient id="sweet-snacks-good-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF9F2"/><stop offset="1" stop-color="#D3F0DE"/></linearGradient>
+  
+  <linearGradient id="choc-wrap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3D"/><stop offset="0.45" stop-color="#E0161B"/><stop offset="1" stop-color="#8E0A12"/></linearGradient>
+  <linearGradient id="choc-end" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8101A"/><stop offset="1" stop-color="#6E070D"/></linearGradient>
+  <linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D1A6"/><stop offset="0.5" stop-color="#D9BE8A"/><stop offset="1" stop-color="#BFA06B"/></linearGradient>
+  <linearGradient id="bar-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="oat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C98F"/><stop offset="1" stop-color="#C9A062"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="186" height="250" rx="18" fill="url(#sweet-snacks-ugly-bg)"/>
+<rect x="234" y="0" width="186" height="250" rx="18" fill="url(#sweet-snacks-good-bg)"/>
+<ellipse cx="93" cy="226" rx="66" ry="9" fill="url(#sweet-snacks-shadow)"/>
+<ellipse cx="327" cy="226" rx="66" ry="9" fill="url(#sweet-snacks-shadow)"/>
+<g transform="translate(0 -36)"><g transform="rotate(-8 93 172)">
+  <polygon points="29,140 21,140 27,144 21,148 27,152 21,156 27,160 21,164 27,168 21,172 27,176 21,180 27,184 21,188 27,192 21,196 29,204" fill="url(#choc-end)"/>
+  <polygon points="157,204 165,204 159,200 165,196 159,192 165,188 159,184 165,180 159,176 165,172 159,168 165,164 159,160 165,156 159,152 165,148 157,140" fill="url(#choc-end)"/>
+  <rect x="29" y="140" width="128" height="64" rx="4" fill="url(#choc-wrap)"/>
+  <clipPath id="choc-clip"><rect x="29" y="140" width="128" height="64" rx="4"/></clipPath>
+  <g clip-path="url(#choc-clip)">
+    <rect x="29" y="138" width="128" height="6" fill="#5A2A12"/><path d="M31 140 v6 a3.5 3.5 0 0 0 7 0 v-6 Z" fill="#5A2A12"/><path d="M45 140 v13 a3.5 3.5 0 0 0 7 0 v-13 Z" fill="#5A2A12"/><path d="M59 140 v11 a3.5 3.5 0 0 0 7 0 v-11 Z" fill="#5A2A12"/><path d="M73 140 v9 a3.5 3.5 0 0 0 7 0 v-9 Z" fill="#5A2A12"/><path d="M87 140 v7 a3.5 3.5 0 0 0 7 0 v-7 Z" fill="#5A2A12"/><path d="M101 140 v14 a3.5 3.5 0 0 0 7 0 v-14 Z" fill="#5A2A12"/><path d="M115 140 v12 a3.5 3.5 0 0 0 7 0 v-12 Z" fill="#5A2A12"/><path d="M129 140 v10 a3.5 3.5 0 0 0 7 0 v-10 Z" fill="#5A2A12"/><path d="M143 140 v8 a3.5 3.5 0 0 0 7 0 v-8 Z" fill="#5A2A12"/><path d="M157 140 v6 a3.5 3.5 0 0 0 7 0 v-6 Z" fill="#5A2A12"/>
+    <text x="93" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="900" font-style="italic" fill="#FFE600" stroke="#5A0A0E" stroke-width="3.2" paint-order="stroke" letter-spacing="-0.6">CHOC-O-RAMA</text>
+    <text x="37" y="195" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.5" font-weight="800" fill="#FFE3E3" letter-spacing="1.4">CARAMEL</text>
+    <rect x="123" y="186" width="28" height="13" rx="3" fill="#FFE600"/>
+    <text x="137" y="195" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6" font-weight="900" fill="#C8101A">KING</text></g>
+  <rect x="29" y="140" width="128" height="64" rx="4" fill="url(#bar-shine)"/>
+  <path d="M33 201 H153" stroke="#000" stroke-opacity="0.15" stroke-width="2"/>
+</g></g><g transform="translate(45 204) rotate(-15)"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#5A2A12"/><rect x="-8" y="-6" width="16" height="4" rx="2" fill="#E8A33A"/></g><g transform="translate(69 210) rotate(7)"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#5A2A12"/><rect x="-8" y="-6" width="16" height="4" rx="2" fill="#E8A33A"/></g><g transform="translate(93 204) rotate(4)"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#5A2A12"/><rect x="-8" y="-6" width="16" height="4" rx="2" fill="#E8A33A"/></g><g transform="translate(117 210) rotate(-22)"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#5A2A12"/><rect x="-8" y="-6" width="16" height="4" rx="2" fill="#E8A33A"/></g><g transform="translate(141 204) rotate(-7)"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#5A2A12"/><rect x="-8" y="-6" width="16" height="4" rx="2" fill="#E8A33A"/></g>
+<g transform="translate(0 -36)"><g transform="rotate(-8 327 172)">
+  <polygon points="263,140 255,140 261,144 255,148 261,152 255,156 261,160 255,164 261,168 255,172 261,176 255,180 261,184 255,188 261,192 255,196 263,204" fill="#B8975E"/>
+  <polygon points="391,204 399,204 393,200 399,196 393,192 399,188 393,184 399,180 393,176 399,172 393,168 399,164 393,160 399,156 393,152 399,148 391,140" fill="#B8975E"/>
+  <rect x="263" y="140" width="128" height="64" rx="4" fill="url(#kraft)"/>
+  <clipPath id="kraft-clip"><rect x="263" y="140" width="128" height="64" rx="4"/></clipPath>
+  <g clip-path="url(#kraft-clip)">
+    <text x="327" y="158" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic" fill="#2E5B34">Hedgerow</text>
+    <rect x="287" y="163" width="80" height="30" rx="15" fill="url(#oat)" stroke="#fff" stroke-opacity="0.7" stroke-width="2"/>
+    <clipPath id="win"><rect x="287" y="163" width="80" height="30" rx="15"/></clipPath><g clip-path="url(#win)"><ellipse cx="314.3" cy="169.6" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(-31 314.3 169.6)"/><ellipse cx="350.1" cy="168.3" rx="2.6" ry="1.6" fill="#F6E5BF"/><ellipse cx="295.2" cy="178.2" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(-29 295.2 178.2)"/><ellipse cx="322.2" cy="167.7" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(30 322.2 167.7)"/><ellipse cx="321.6" cy="185.8" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(-12 321.6 185.8)"/><ellipse cx="336.4" cy="180.0" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(33 336.4 180.0)"/><ellipse cx="333.2" cy="167.2" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(-35 333.2 167.2)"/><ellipse cx="331.1" cy="169.2" rx="2.6" ry="1.6" fill="#F6E5BF"/><circle cx="301.4" cy="168.8" r="2.6" fill="#A3173A"/><ellipse cx="331.3" cy="182.4" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(34 331.3 182.4)"/><ellipse cx="332.1" cy="170.5" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(30 332.1 170.5)"/><ellipse cx="342.3" cy="179.5" rx="2.6" ry="1.6" fill="#F6E5BF"/><ellipse cx="305.8" cy="182.3" rx="2.6" ry="1.6" fill="#F6E5BF"/><ellipse cx="347.0" cy="177.2" rx="2.6" ry="1.6" fill="#F6E5BF"/><ellipse cx="317.0" cy="172.0" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(-9 317.0 172.0)"/><ellipse cx="296.9" cy="173.2" rx="2.6" ry="1.6" fill="#F6E5BF"/><circle cx="354.0" cy="183.5" r="2.6" fill="#A3173A"/><ellipse cx="334.8" cy="167.8" rx="2.6" ry="1.6" fill="#F6E5BF"/><ellipse cx="321.1" cy="184.2" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(22 321.1 184.2)"/><ellipse cx="321.4" cy="189.1" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(31 321.4 189.1)"/><circle cx="332.3" cy="187.0" r="2.6" fill="#A3173A"/><ellipse cx="315.5" cy="174.4" rx="2.6" ry="1.6" fill="#F6E5BF"/><ellipse cx="332.8" cy="176.9" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(-6 332.8 176.9)"/><ellipse cx="325.1" cy="181.9" rx="4.2" ry="2.6" fill="#A8692F" transform="rotate(-1 325.1 181.9)"/><ellipse cx="337.6" cy="189.8" rx="2.6" ry="1.6" fill="#F6E5BF"/><circle cx="311.5" cy="175.3" r="2.6" fill="#A3173A"/></g>
+    <text x="327" y="200" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6" font-weight="800" fill="#4A3B22" letter-spacing="1">FRUIT &amp; NUT BAR</text>
+    <path d="M269 148 q6 -6 12 0 q-6 5 -12 0" fill="#4E8A3A"/><path d="M373 148 q6 -6 12 0 q-6 5 -12 0" fill="#4E8A3A"/></g>
+  <rect x="263" y="140" width="128" height="64" rx="4" fill="url(#bar-shine)"/>
+  <path d="M267 201 H387" stroke="#000" stroke-opacity="0.15" stroke-width="2"/>
+</g></g><ellipse cx="277" cy="205" rx="7" ry="4.4" fill="#A8692F" transform="rotate(37 277 205)"/><ellipse cx="297" cy="211" rx="7" ry="4.4" fill="#A8692F" transform="rotate(20 297 211)"/><ellipse cx="317" cy="205" rx="7" ry="4.4" fill="#A8692F" transform="rotate(40 317 205)"/><ellipse cx="337" cy="211" rx="7" ry="4.4" fill="#A8692F" transform="rotate(34 337 211)"/><ellipse cx="357" cy="205" rx="7" ry="4.4" fill="#A8692F" transform="rotate(-32 357 205)"/><ellipse cx="377" cy="211" rx="7" ry="4.4" fill="#A8692F" transform="rotate(37 377 211)"/><circle cx="287" cy="213" r="3.6" fill="#A3173A"/><circle cx="307" cy="203" r="3.6" fill="#A3173A"/><circle cx="327" cy="213" r="3.6" fill="#A3173A"/><circle cx="347" cy="203" r="3.6" fill="#A3173A"/><circle cx="367" cy="213" r="3.6" fill="#A3173A"/>
+<rect x="12" y="12" width="70" height="30" rx="15" fill="#FF0800"/>
+<text x="47" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">Ugly</text>
+<rect x="246" y="12" width="74" height="30" rx="15" fill="#1F9D5B"/>
+<text x="283" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">Good</text>
+<circle cx="210" cy="125" r="20" fill="#fff" stroke="#F3DFE1" stroke-width="2"/>
+<path d="M200 125 H219 M212 117 L220 125 L212 133" fill="none" stroke="#2B1114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nojunk-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "/private/tmp/claude-501/s/683955887369/scratchpad/serve.py",
+        "/Users/amar/nojunk_store/website",
+        "8791"
+      ],
+      "port": 8791
+    }
+  ]
+}

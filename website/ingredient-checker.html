@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingredient checker: is it junk? Maida, palm oil &amp; additives · ZeroJunk</title>
+<meta name="description" content="Free food ingredient checker. Paste any label to flag maida, palm oil, hidden sugar and additives by E or INS number, with a Good, Bad or Ugly score.">
+<meta name="theme-color" content="#ED2939">
+<meta property="og:title" content="Ingredient checker: is it junk? Maida, palm oil &amp; additives · ZeroJunk">
+<meta property="og:description" content="Free food ingredient checker. Paste any label to flag maida, palm oil, hidden sugar and additives by E or INS number, with a Good, Bad or Ugly score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zerojunk.co/ingredient-checker">
+<meta property="og:image" content="https://www.zerojunk.co/assets/icon.svg">
+<link rel="canonical" href="https://www.zerojunk.co/ingredient-checker">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/#how">How it works</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link" href="/contact">Contact</a>
+      <a class="btn btn-primary btn-small" href="/#waitlist"><span class="label-long">Join the waiting list</span><span class="label-short">Join waitlist</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page"><div class="narrow checker">
+<p class="eyebrow">Free tool</p>
+<h1>Ingredient checker: is it junk?</h1>
+<p class="lead">Paste the ingredient list from any packet. We'll flag maida, palm oil, seed oils, hidden sugar and risky additives (E and INS numbers) and give it a Good, Bad or Ugly score.</p>
+
+<form class="checker-form" data-checker>
+  <label for="ingredients"><strong>Ingredients</strong> (copy from the pack or a shopping site)</label>
+  <textarea id="ingredients" rows="6" placeholder="e.g. Refined wheat flour (maida), sugar, palm oil, emulsifier (471), colour (150d)…" spellcheck="false"></textarea>
+  <div class="cta-row">
+    <button class="btn btn-primary" type="submit">Check ingredients</button>
+  </div>
+  <p class="checker-examples">Try an example:
+    <button type="button" class="link-button" data-example="Refined wheat flour (maida), sugar, refined palm oil, invert syrup, milk solids, raising agents (503(ii), 500(ii)), salt, emulsifiers (322, 471), dough conditioner (223), artificial flavouring substances (vanilla)">cream biscuit</button> ·
+    <button type="button" class="link-button" data-example="Noodles: refined wheat flour (maida), palm oil, salt, wheat gluten, thickeners (508, 412), acidity regulators (501(i), 500(i)), humectant (451(i)). Tastemaker: mixed spices, hydrolysed groundnut protein, sugar, edible starch, flavour enhancer (635), colour (150d), TBHQ">instant noodles</button> ·
+    <button type="button" class="link-button" data-example="Rolled oats (100%)">plain oats</button>
+  </p>
+  <p class="checker-private">Checked in your browser. Nothing you paste is sent or saved.</p>
+</form>
+
+<section class="checker-result" data-checker-result hidden aria-live="polite"></section>
+
+<div class="post-cta">
+  <h2>Skip the copy-paste in the aisle</h2>
+  <p>The ZeroJunk app scans the barcode and scores nutrition too. Join the waiting list for the iPhone app.</p>
+  <form class="waitlist" action="/api/waitlist" method="post" data-waitlist-form>
+          <label class="visually-hidden" for="wl-email-checker">Email address</label>
+          <input id="wl-email-checker" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <input type="hidden" name="source" value="checker">
+          <div class="wl-trap" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Join the waiting list</button>
+          <p class="wl-status" role="status" aria-live="polite"></p>
+        </form>
+</div>
+
+<h2>What the checker looks for</h2>
+<ul>
+  <li><strong>Maida and refined flour.</strong> Wheat flour with the bran and germ removed. Labels often say "refined wheat flour".</li>
+  <li><strong>Palm oil and palmolein.</strong> High in saturated fat and in most packaged snacks, biscuits and instant noodles.</li>
+  <li><strong>Hydrogenated fat and vanaspati.</strong> Sources of trans fat. Any of these makes the score Ugly.</li>
+  <li><strong>Refined seed oils.</strong> Sunflower, soybean, cottonseed, rice bran and "edible vegetable oil".</li>
+  <li><strong>Hidden sugar.</strong> Sugar, invert syrup, liquid glucose, dextrose, maltodextrin and 20+ other names. Sugar in the first three ingredients counts more.</li>
+  <li><strong>Additives by E or INS number.</strong> Indian labels list them in brackets, like "flavour enhancer (627, 631)". We rate about 80 common ones, from natural (curcumin, 100) to high risk (Red 40, 129; titanium dioxide, 171).</li>
+</ul>
+
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>What is maida made of?</summary><p>Maida is finely milled wheat flour made only from the starchy part of the grain, with the bran and germ removed. It's then often bleached. That's why it has much less fibre than whole wheat atta.</p></details>
+<details><summary>Why is palm oil bad for you?</summary><p>Palm oil is about half saturated fat. A little is fine, but it's in so many packaged foods that it adds up. It's also a sign the food is ultra-processed.</p></details>
+<details><summary>What do the numbers in brackets mean?</summary><p>They're INS numbers, the international codes for food additives. In Europe the same codes start with E, so INS 211 and E211 are both sodium benzoate.</p></details>
+<details><summary>Is this the same score as the app?</summary><p>Not exactly. This checks the ingredient list only. The app also uses nutrition per 100 g and how processed the food is, so a product's final score can differ.</p></details>
+</div>
+<p class="checker-note">General information, not medical advice. Always read the label if you have an allergy.</p>
+</div></div>
+<script defer src="/assets/checker.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="/" style="color:#fff"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+      <ul class="footer-links">
+        <li><a href="/ingredient-checker">Ingredient checker</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/cookies">Cookie policy</a></li>
+        <li><button type="button" class="link-button" data-open-cookie-settings>Manage cookies</button></li>
+      </ul>
+    </div>
+    <p class="disclaimer">ZeroJunk scores are general information to help you compare packaged foods. They aren't medical or dietary advice. If you have allergies or a health condition, always read the product label and follow your doctor's advice.<br>
+    App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. © <span data-year>2026</span> ZeroJunk.</p>
+  </div>
+</footer>
+<script defer src="/assets/site-config.js"></script>
+<script defer src="/assets/site.js"></script>
+<script defer src="/assets/cookies.js"></script>
+</body>
+</html>

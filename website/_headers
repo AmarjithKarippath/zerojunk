@@ -1,0 +1,30 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  X-Frame-Options: DENY
+
+/assets/style.css
+  Cache-Control: public, max-age=3600
+
+/assets/site.js
+  Cache-Control: public, max-age=3600
+
+/assets/checker.js
+  Cache-Control: public, max-age=3600
+
+/assets/site-config.js
+  Cache-Control: public, max-age=3600
+
+/assets/cookies.js
+  Cache-Control: public, max-age=3600
+
+/assets/icon.svg
+  Cache-Control: public, max-age=3600
+
+/assets/screens/*
+  Cache-Control: public, max-age=604800
+
+/assets/swaps/*
+  Cache-Control: public, max-age=604800

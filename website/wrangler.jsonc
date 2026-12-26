@@ -1,0 +1,51 @@
+{
+	// ZeroJunk website: static files served by a Cloudflare Worker at www.zerojunk.co.
+	// Deploy from this folder with: npx wrangler deploy
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "zerojunk-website",
+	"compatibility_date": "2026-12-23",
+	"main": "worker.js",
+	"assets": {
+		"directory": ".",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*",
+			"/admin",
+			"/admin/*",
+			"/google72991cbb1fbc8b4e.html"
+		],
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	},
+	"routes": [
+		{
+			"pattern": "www.zerojunk.co",
+			"custom_domain": true
+		},
+		{
+			"pattern": "zerojunk.co",
+			"custom_domain": true
+		}
+	],
+	"workers_dev": false,
+	"preview_urls": false,
+	"kv_namespaces": [
+		{
+			"binding": "ZEROJUNKWAITING",
+			"id": "8ff7e1a039e14a56898ec129552090d4",
+			"remote": true
+		}
+	],
+	// App impact analytics (see server/schema.sql). Create it once with:
+	//   npx wrangler d1 create zerojunk-analytics
+	// paste the database_id it prints below, then load the tables with:
+	//   npx wrangler d1 execute zerojunk-analytics --remote --file=server/schema.sql
+	// and set the admin password with: npx wrangler secret put ADMIN_TOKEN
+	"d1_databases": [
+		{
+			"binding": "ANALYTICS",
+			"database_name": "zerojunk-analytics",
+			"database_id": "1faa0959-23c4-4396-9c33-e913ba58d394"
+		}
+	]
+}

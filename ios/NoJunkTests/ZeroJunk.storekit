@@ -1,0 +1,38 @@
+{
+  "identifier" : "5E1D7C2A",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "29.99",
+      "familyShareable" : false,
+      "internalID" : "6851378601",
+      "localizations" : [
+        {
+          "description" : "Unlimited History, for good. One payment, no subscription.",
+          "displayName" : "ZeroJunk Lifetime",
+          "locale" : "en_GB"
+        }
+      ],
+      "productID" : "co.zerojunk.app.lifetime",
+      "referenceName" : "ZeroJunk Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_GB",
+    "_storefront" : "GBR",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

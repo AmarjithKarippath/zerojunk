@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" role="img" aria-label="Swap BLAZE ROLLZ, dyed extreme-heat rolled chips (Ugly), for Saltmarsh olive oil kettle chips with three ingredients (Good). Brands are made up.">
+<defs>
+  <radialGradient id="salty-snacks-shadow"><stop offset="0" stop-color="#2B1114" stop-opacity="0.28"/><stop offset="1" stop-color="#2B1114" stop-opacity="0"/></radialGradient>
+  <linearGradient id="salty-snacks-ugly-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1EF"/><stop offset="1" stop-color="#FFDCD7"/></linearGradient>
+  <linearGradient id="salty-snacks-good-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF9F2"/><stop offset="1" stop-color="#D3F0DE"/></linearGradient>
+  
+  <linearGradient id="blaze-bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A0508"/><stop offset="0.3" stop-color="#C8101A"/><stop offset="0.55" stop-color="#FF2A1A"/><stop offset="0.8" stop-color="#B00D16"/><stop offset="1" stop-color="#4A0306"/></linearGradient>
+  <linearGradient id="salt-bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9D2BE"/><stop offset="0.3" stop-color="#F7F3E8"/><stop offset="0.55" stop-color="#FFFFFF"/><stop offset="0.8" stop-color="#EFE9D9"/><stop offset="1" stop-color="#CFC7B0"/></linearGradient>
+  <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A00"/><stop offset="1" stop-color="#FFE600"/></linearGradient>
+  <linearGradient id="gold-chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAD67A"/><stop offset="1" stop-color="#E0A63A"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="186" height="250" rx="18" fill="url(#salty-snacks-ugly-bg)"/>
+<rect x="234" y="0" width="186" height="250" rx="18" fill="url(#salty-snacks-good-bg)"/>
+<ellipse cx="93" cy="226" rx="66" ry="9" fill="url(#salty-snacks-shadow)"/>
+<ellipse cx="327" cy="226" rx="66" ry="9" fill="url(#salty-snacks-shadow)"/>
+<g>
+  <polygon points="43,62 48,67 53,62 58,67 63,62 68,67 73,62 78,67 83,62 88,67 93,62 98,67 103,62 108,67 113,62 118,67 123,62 128,67 133,62 138,67 143,62 143,72 43,72" fill="#7A0A0F"/>
+  <polygon points="143,216 138,211 133,216 128,211 123,216 118,211 113,216 108,211 103,216 98,211 93,216 88,211 83,216 78,211 73,216 68,211 63,216 58,211 53,216 48,211 43,216 43,206 143,206" fill="#7A0A0F"/>
+  <path d="M43 70 L45 70 C37 122 37 156 45 208 L141 208 C149 156 149 122 141 70 Z" fill="url(#blaze-bag)"/>
+  <clipPath id="blaze-clip"><path d="M43 70 L45 70 C37 122 37 156 45 208 L141 208 C149 156 149 122 141 70 Z"/></clipPath>
+  <g clip-path="url(#blaze-clip)">
+    <path d="M33 216 q-4 -26 8 -40 q-2 16 8 22 q2 -14 -2 -26 q14 12 10 44 Z" fill="url(#flame)" opacity="0.95"/><path d="M49 216 q-4 -26 8 -40 q-2 16 8 22 q2 -14 -2 -26 q14 12 10 44 Z" fill="url(#flame)" opacity="0.95"/><path d="M65 216 q-4 -26 8 -40 q-2 16 8 22 q2 -14 -2 -26 q14 12 10 44 Z" fill="url(#flame)" opacity="0.95"/><path d="M81 216 q-4 -26 8 -40 q-2 16 8 22 q2 -14 -2 -26 q14 12 10 44 Z" fill="url(#flame)" opacity="0.95"/><path d="M97 216 q-4 -26 8 -40 q-2 16 8 22 q2 -14 -2 -26 q14 12 10 44 Z" fill="url(#flame)" opacity="0.95"/><path d="M113 216 q-4 -26 8 -40 q-2 16 8 22 q2 -14 -2 -26 q14 12 10 44 Z" fill="url(#flame)" opacity="0.95"/><path d="M129 216 q-4 -26 8 -40 q-2 16 8 22 q2 -14 -2 -26 q14 12 10 44 Z" fill="url(#flame)" opacity="0.95"/><path d="M145 216 q-4 -26 8 -40 q-2 16 8 22 q2 -14 -2 -26 q14 12 10 44 Z" fill="url(#flame)" opacity="0.95"/>
+    <text x="93" y="100" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="900" font-style="italic" fill="#FFE600" stroke="#3A0204" stroke-width="3.2" paint-order="stroke" transform="rotate(-5 93 100)">BLAZE</text>
+    <text x="93" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="900" font-style="italic" fill="#FFE600" stroke="#3A0204" stroke-width="3.2" paint-order="stroke" transform="rotate(-5 93 122)">ROLLZ</text>
+    <rect x="59" y="128" width="68" height="12" rx="6" fill="#111"/>
+    <text x="93" y="137" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="7" font-weight="900" fill="#FFE600" letter-spacing="1.2">EXTREME HEAT</text>
+    <g transform="translate(69 166) rotate(-30)"><rect x="-6" y="-17" width="12" height="34" rx="6" fill="#FF3B1F" stroke="#9E1200" stroke-width="1"/><path d="M-6 -6 L6 -11 M-6 5 L6 0" stroke="#B51A00" stroke-width="1.6"/></g><g transform="translate(83 172) rotate(-15)"><rect x="-6" y="-17" width="12" height="34" rx="6" fill="#FF3B1F" stroke="#9E1200" stroke-width="1"/><path d="M-6 -6 L6 -11 M-6 5 L6 0" stroke="#B51A00" stroke-width="1.6"/></g><g transform="translate(97 166) rotate(0)"><rect x="-6" y="-17" width="12" height="34" rx="6" fill="#FF3B1F" stroke="#9E1200" stroke-width="1"/><path d="M-6 -6 L6 -11 M-6 5 L6 0" stroke="#B51A00" stroke-width="1.6"/></g><g transform="translate(111 172) rotate(15)"><rect x="-6" y="-17" width="12" height="34" rx="6" fill="#FF3B1F" stroke="#9E1200" stroke-width="1"/><path d="M-6 -6 L6 -11 M-6 5 L6 0" stroke="#B51A00" stroke-width="1.6"/></g><g transform="translate(125 166) rotate(30)"><rect x="-6" y="-17" width="12" height="34" rx="6" fill="#FF3B1F" stroke="#9E1200" stroke-width="1"/><path d="M-6 -6 L6 -11 M-6 5 L6 0" stroke="#B51A00" stroke-width="1.6"/></g></g>
+  <path d="M59 78 C53 122 53 156 59 200" stroke="#fff" stroke-opacity="0.35" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+  <polygon points="277,62 282,67 287,62 292,67 297,62 302,67 307,62 312,67 317,62 322,67 327,62 332,67 337,62 342,67 347,62 352,67 357,62 362,67 367,62 372,67 377,62 377,72 277,72" fill="#C9C1AA"/>
+  <polygon points="377,216 372,211 367,216 362,211 357,216 352,211 347,216 342,211 337,216 332,211 327,216 322,211 317,216 312,211 307,216 302,211 297,216 292,211 287,216 282,211 277,216 277,206 377,206" fill="#C9C1AA"/>
+  <path d="M277 70 L279 70 C271 122 271 156 279 208 L375 208 C383 156 383 122 375 70 Z" fill="url(#salt-bag)"/>
+  <clipPath id="salt-clip"><path d="M277 70 L279 70 C271 122 271 156 279 208 L375 208 C383 156 383 122 375 70 Z"/></clipPath>
+  <g clip-path="url(#salt-clip)">
+    <rect x="277" y="62" width="100" height="30" fill="#1F3D5A"/>
+    <text x="327" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#F7F3E8">Saltmarsh</text>
+    <text x="327" y="108" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="700" fill="#1F3D5A">Olive Oil</text>
+    <text x="327" y="121" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="700" fill="#1F3D5A">Kettle Chips</text>
+    <text x="327" y="133" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="6.4" font-weight="800" fill="#5E7A3A" letter-spacing="1.2">SEA SALT</text>
+    <path d="M345 146 q14 -6 26 -2" stroke="#5E7A3A" stroke-width="1.6" fill="none"/>
+    <path d="M353 144 q4 -8 10 -6 q-3 6 -10 6" fill="#6E8F3E"/><path d="M363 145 q6 -5 10 -1 q-5 4 -10 1" fill="#6E8F3E"/>
+    <ellipse cx="357" cy="152" rx="5" ry="4" fill="#4F6B1E"/><ellipse cx="367" cy="150" rx="5" ry="4" fill="#3E5716"/>
+    <g transform="translate(301 170) rotate(-20)"><ellipse rx="13" ry="10" fill="url(#gold-chip)" stroke="#C98A25" stroke-width="1"/><path d="M-6 -2 q4 -3 8 0" stroke="#D59A35" stroke-width="1.3" fill="none"/></g><g transform="translate(314 177) rotate(-8)"><ellipse rx="13" ry="10" fill="url(#gold-chip)" stroke="#C98A25" stroke-width="1"/><path d="M-6 -2 q4 -3 8 0" stroke="#D59A35" stroke-width="1.3" fill="none"/></g><g transform="translate(327 170) rotate(4)"><ellipse rx="13" ry="10" fill="url(#gold-chip)" stroke="#C98A25" stroke-width="1"/><path d="M-6 -2 q4 -3 8 0" stroke="#D59A35" stroke-width="1.3" fill="none"/></g><g transform="translate(340 177) rotate(16)"><ellipse rx="13" ry="10" fill="url(#gold-chip)" stroke="#C98A25" stroke-width="1"/><path d="M-6 -2 q4 -3 8 0" stroke="#D59A35" stroke-width="1.3" fill="none"/></g><g transform="translate(353 170) rotate(28)"><ellipse rx="13" ry="10" fill="url(#gold-chip)" stroke="#C98A25" stroke-width="1"/><path d="M-6 -2 q4 -3 8 0" stroke="#D59A35" stroke-width="1.3" fill="none"/></g></g>
+  <path d="M293 78 C287 122 287 156 293 200" stroke="#fff" stroke-opacity="0.35" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<rect x="12" y="12" width="70" height="30" rx="15" fill="#FF0800"/>
+<text x="47" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">Ugly</text>
+<rect x="246" y="12" width="74" height="30" rx="15" fill="#1F9D5B"/>
+<text x="283" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">Good</text>
+<circle cx="210" cy="125" r="20" fill="#fff" stroke="#F3DFE1" stroke-width="2"/>
+<path d="M200 125 H219 M212 117 L220 125 L212 133" fill="none" stroke="#2B1114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
