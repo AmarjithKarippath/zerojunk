@@ -200,7 +200,7 @@
     var best = rows.filter(function (x) { return x.r.costPer100gProtein; }).sort(function (a, b) { return a.r.costPer100gProtein - b.r.costPer100gProtein; })[0];
     rows.forEach(function (x, i) {
       var tr = el("tr");
-      tr.appendChild(el("td", null, x.name + (x === best && rows.length > 1 ? " (best value)" : "")));
+      tr.appendChild(el("td", null, x.name + (x === best && rows.length > 1 ? " (cheapest protein)" : "")));
       tr.appendChild(el("td", null, Math.round(x.r.proteinPct) + "%"));
       tr.appendChild(el("td", null, x.r.costPer100gProtein ? rupees(x.r.costPer100gProtein) : "–"));
       var s = el("td", "verdict-" + x.r.verdict, x.r.score + " " + VERDICT[x.r.verdict][0]);

@@ -14,6 +14,21 @@
 /assets/checker.js
   Cache-Control: public, max-age=3600
 
+/assets/foods.js
+  Cache-Control: public, max-age=3600
+
+/assets/nutrition.js
+  Cache-Control: public, max-age=3600
+
+/assets/plate.js
+  Cache-Control: public, max-age=3600
+
+/assets/diet.js
+  Cache-Control: public, max-age=3600
+
+/assets/powder.js
+  Cache-Control: public, max-age=3600
+
 /assets/site-config.js
   Cache-Control: public, max-age=3600
 

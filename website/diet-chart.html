@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian diet chart generator: 7-day veg &amp; non-veg plan · ZeroJunk</title>
+<meta name="description" content="Free Indian diet chart generator. Get a 7-day vegetarian, eggetarian or non-veg meal plan for weight loss, maintenance or gain, sized to your calories.">
+<meta name="theme-color" content="#ED2939">
+<meta property="og:title" content="Indian diet chart generator: 7-day veg &amp; non-veg plan · ZeroJunk">
+<meta property="og:description" content="Free Indian diet chart generator. Get a 7-day vegetarian, eggetarian or non-veg meal plan for weight loss, maintenance or gain, sized to your calories.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zerojunk.co/diet-chart">
+<meta property="og:image" content="https://www.zerojunk.co/assets/icon.svg">
+<link rel="canonical" href="https://www.zerojunk.co/diet-chart">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/#how">How it works</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link" href="/contact">Contact</a>
+      <a class="btn btn-primary btn-small" href="/#waitlist"><span class="label-long">Join the waiting list</span><span class="label-short">Join waitlist</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page"><div class="narrow tool">
+<p class="eyebrow">Free tool</p>
+<h1>Indian diet chart generator</h1>
+<p class="lead">Get a 7-day vegetarian, eggetarian or non-vegetarian Indian meal plan sized to your calories, with breakfast, lunch, dinner and two snacks.</p>
+
+<div class="tool-warning" role="note"><strong>For healthy adults only.</strong> If you're pregnant or breastfeeding, under 18, or have diabetes, a thyroid condition, PCOD, kidney or heart disease, or an eating disorder, ask a doctor or registered dietitian for a plan instead.</div>
+
+<form class="tool-card" data-diet>
+  <div class="tool-grid">
+    <label>Food you eat<select name="diet">
+      <option value="veg">Vegetarian</option><option value="egg">Eggetarian (veg + eggs)</option><option value="nonveg">Non-vegetarian</option>
+    </select></label>
+    <label>Goal<select name="goal" data-recalc>
+      <option value="lose">Lose weight</option><option value="keep" selected>Keep my weight</option><option value="gain">Gain weight</option>
+    </select></label>
+    <label>Sex<select name="sex" data-recalc><option value="female">Female</option><option value="male">Male</option></select></label>
+    <label>Age<input name="age" type="number" inputmode="numeric" min="18" max="100" placeholder="e.g. 30" data-recalc></label>
+    <label>Height (cm)<input name="height" type="number" inputmode="decimal" min="120" max="230" placeholder="e.g. 165" data-recalc></label>
+    <label>Weight (kg)<input name="weight" type="number" inputmode="decimal" min="30" max="250" step="0.5" placeholder="e.g. 65" data-recalc></label>
+    <label>Activity<select name="activity" data-recalc>
+      <option value="sedentary">Mostly sitting</option><option value="light" selected>Lightly active</option><option value="moderate">Active</option><option value="very">Very active</option>
+    </select></label>
+    <label>Daily calories<input name="kcal" type="number" inputmode="numeric" min="1000" max="4000" step="50" placeholder="Worked out for you"></label>
+  </div>
+  <div class="cta-row"><button class="btn btn-primary" type="submit">Make my diet chart</button></div>
+  <p class="checker-meta" data-diet-status aria-live="polite"></p>
+  <p class="checker-private">Made in your browser. Nothing you enter is sent or saved.</p>
+</form>
+
+<section class="diet-result" data-diet-result hidden aria-live="polite"></section>
+
+<div class="post-cta">
+  <h2>Shopping for the week?</h2>
+  <p>The ZeroJunk app scans packaged food in the shop and tells you if it's Good, Bad or Ugly. Join the waiting list for the iPhone app.</p>
+  <form class="waitlist" action="/api/waitlist" method="post" data-waitlist-form>
+          <label class="visually-hidden" for="wl-email-diet-chart">Email address</label>
+          <input id="wl-email-diet-chart" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <input type="hidden" name="source" value="diet-chart">
+          <div class="wl-trap" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Join the waiting list</button>
+          <p class="wl-status" role="status" aria-live="polite"></p>
+        </form>
+</div>
+
+<h2>How the plan is made</h2>
+<ul>
+  <li><strong>Calories.</strong> Worked out from your details with the Mifflin-St Jeor equation, or the number you type in.</li>
+  <li><strong>Meals.</strong> Five a day, split about 25% breakfast, 10% mid-morning, 30% lunch, 10% evening and 25% dinner.</li>
+  <li><strong>Real Indian meals.</strong> Roti, rice, dal, sabzi, curd, idli, dosa, poha and more, with eggs, chicken or fish if you eat them. Portions are scaled in everyday steps like half a katori or one more roti.</li>
+  <li><strong>Little junk.</strong> No fried snacks, sweets, biscuits or soft drinks in the plan.</li>
+</ul>
+<p class="checker-note">Values are typical averages for home-style food. Recipes, oil and portion sizes vary, so treat every number as an estimate. General information, not medical advice.</p>
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>What is a balanced Indian diet chart?</summary><p>A balanced day has a grain (roti, rice, millets), a protein (dal, curd, paneer, eggs, chicken or fish), plenty of vegetables, a fruit or two, and only a little oil, sugar and fried food. The generator builds each meal this way.</p></details>
+<details><summary>Is this diet chart good for weight loss?</summary><p>Choose 'Lose weight' and it plans about 500 kcal a day below what you burn, which usually means losing around 0.5 kg a week. It won't go below 1,200 kcal for women or 1,500 kcal for men.</p></details>
+<details><summary>Can I use this diet chart for diabetes, thyroid or PCOD?</summary><p>No. This is a general plan for healthy adults. Diabetes, thyroid conditions, PCOD, kidney disease, pregnancy and breastfeeding all need a plan from a doctor or registered dietitian.</p></details>
+<details><summary>How many meals a day does the plan have?</summary><p>Five: breakfast, a mid-morning snack, lunch, an evening snack and dinner. The day's calories are split roughly 25%, 10%, 30%, 10% and 25%.</p></details>
+<details><summary>Can I swap foods in the plan?</summary><p>Yes. Swap like for like: one roti for half a cup of rice, paneer for tofu or eggs, or one dal for another. Press 'New plan' for a different week.</p></details>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a balanced Indian diet chart?", "acceptedAnswer": {"@type": "Answer", "text": "A balanced day has a grain (roti, rice, millets), a protein (dal, curd, paneer, eggs, chicken or fish), plenty of vegetables, a fruit or two, and only a little oil, sugar and fried food. The generator builds each meal this way."}}, {"@type": "Question", "name": "Is this diet chart good for weight loss?", "acceptedAnswer": {"@type": "Answer", "text": "Choose 'Lose weight' and it plans about 500 kcal a day below what you burn, which usually means losing around 0.5 kg a week. It won't go below 1,200 kcal for women or 1,500 kcal for men."}}, {"@type": "Question", "name": "Can I use this diet chart for diabetes, thyroid or PCOD?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is a general plan for healthy adults. Diabetes, thyroid conditions, PCOD, kidney disease, pregnancy and breastfeeding all need a plan from a doctor or registered dietitian."}}, {"@type": "Question", "name": "How many meals a day does the plan have?", "acceptedAnswer": {"@type": "Answer", "text": "Five: breakfast, a mid-morning snack, lunch, an evening snack and dinner. The day's calories are split roughly 25%, 10%, 30%, 10% and 25%."}}, {"@type": "Question", "name": "Can I swap foods in the plan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Swap like for like: one roti for half a cup of rice, paneer for tofu or eggs, or one dal for another. Press 'New plan' for a different week."}}]}</script>
+<h2>More free tools</h2>
+<ul class="tool-links"><li><a href="/protein-calculator">Protein calculator</a></li><li><a href="/calorie-calculator">Calorie calculator</a></li><li><a href="/protein-powder-checker">Protein powder checker</a></li><li><a href="/ingredient-checker">Ingredient checker</a></li></ul>
+</div></div>
+<script defer src="/assets/foods.js"></script>
+<script defer src="/assets/nutrition.js"></script>
+<script defer src="/assets/diet.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="/" style="color:#fff"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+      <ul class="footer-links">
+        <li><a href="/ingredient-checker">Ingredient checker</a></li>
+        <li><a href="/protein-calculator">Protein calculator</a></li>
+        <li><a href="/calorie-calculator">Calorie calculator</a></li>
+        <li><a href="/diet-chart">Diet chart</a></li>
+        <li><a href="/protein-powder-checker">Protein powder checker</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/cookies">Cookie policy</a></li>
+        <li><button type="button" class="link-button" data-open-cookie-settings>Manage cookies</button></li>
+      </ul>
+    </div>
+    <p class="disclaimer">ZeroJunk scores are general information to help you compare packaged foods. They aren't medical or dietary advice. If you have allergies or a health condition, always read the product label and follow your doctor's advice.<br>
+    App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. © <span data-year>2026</span> ZeroJunk.</p>
+  </div>
+</footer>
+<script defer src="/assets/site-config.js"></script>
+<script defer src="/assets/site.js"></script>
+<script defer src="/assets/cookies.js"></script>
+</body>
+</html>

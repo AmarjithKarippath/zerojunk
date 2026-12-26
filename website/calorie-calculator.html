@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian food calorie calculator: roti, rice, dal &amp; more · ZeroJunk</title>
+<meta name="description" content="Free Indian food calorie calculator. Count calories, protein, carbs and fat in roti, rice, dal, idli, biryani and snacks, and see your daily calorie need.">
+<meta name="theme-color" content="#ED2939">
+<meta property="og:title" content="Indian food calorie calculator: roti, rice, dal &amp; more · ZeroJunk">
+<meta property="og:description" content="Free Indian food calorie calculator. Count calories, protein, carbs and fat in roti, rice, dal, idli, biryani and snacks, and see your daily calorie need.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zerojunk.co/calorie-calculator">
+<meta property="og:image" content="https://www.zerojunk.co/assets/icon.svg">
+<link rel="canonical" href="https://www.zerojunk.co/calorie-calculator">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/#how">How it works</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link" href="/contact">Contact</a>
+      <a class="btn btn-primary btn-small" href="/#waitlist"><span class="label-long">Join the waiting list</span><span class="label-short">Join waitlist</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page"><div class="narrow tool">
+<p class="eyebrow">Free tool</p>
+<h1>Indian food calorie calculator</h1>
+<p class="lead">Add your meals, from idli and poha to dal, rice and biryani, and see calories, protein, carbs and fat against what you need in a day.</p>
+<section class="tool-card" data-plate="calories">
+  <h2 class="tool-step">1. Your daily target <span>(optional)</span></h2>
+  <div class="tool-grid">
+    <label>Sex<select data-sex data-target-input><option value="female">Female</option><option value="male">Male</option></select></label>
+    <label>Age<input type="number" inputmode="numeric" min="15" max="100" data-age data-target-input placeholder="e.g. 30"></label>
+    <label>Height (cm)<input type="number" inputmode="decimal" min="120" max="230" data-height data-target-input placeholder="e.g. 165"></label>
+    <label>Weight (kg)<input type="number" inputmode="decimal" min="30" max="250" step="0.5" data-weight data-target-input placeholder="e.g. 65"></label>
+    <label>Activity<select data-activity data-target-input>
+      <option value="sedentary">Mostly sitting</option>
+      <option value="light" selected>Lightly active (walks, 1–3 workouts a week)</option>
+      <option value="moderate">Active (3–5 workouts a week)</option>
+      <option value="very">Very active (hard exercise most days)</option>
+    </select></label>
+    <label>Goal<select data-goal data-target-input>
+      <option value="keep">Keep my weight</option><option value="lose">Lose weight (about 0.5 kg a week)</option><option value="gain">Gain weight</option>
+    </select></label>
+  </div>
+  <p class="tool-target" data-target-out aria-live="polite"></p>
+
+  <h2 class="tool-step">2. Add what you ate</h2>
+  <div class="food-picker">
+    <label class="food-name">Food<input type="text" list="food-list" data-food autocomplete="off" placeholder="Type a food, e.g. paneer, dal, roti"></label>
+    <datalist id="food-list" data-food-list></datalist>
+    <label>Amount<select data-portion></select></label>
+    <label class="food-qty">How many<input type="number" inputmode="decimal" min="0.25" step="0.25" value="1" data-qty></label>
+    <button type="button" class="btn btn-primary" data-add>Add</button>
+  </div>
+  <p class="checker-meta" data-food-info aria-live="polite"></p>
+  <p class="quick-add">Quick add: <button type="button" class="chip" data-quick="roti|0|2">+ 2 rotis</button> <button type="button" class="chip" data-quick="rice|0|1">+ 1 cup rice</button> <button type="button" class="chip" data-quick="dal|0|1">+ 1 katori dal</button> <button type="button" class="chip" data-quick="mixed-veg|0|1">+ 1 katori sabzi</button> <button type="button" class="chip" data-quick="idli|0|3">+ 3 idlis</button> <button type="button" class="chip" data-quick="poha|0|1">+ 1 plate poha</button> <button type="button" class="chip" data-quick="chai|0|1">+ 1 cup chai</button> <button type="button" class="chip" data-quick="samosa|0|1">+ 1 samosa</button></p>
+
+  <ul class="plate-list" data-plate-list></ul>
+  <p class="checker-meta" data-empty>Nothing added yet. Add each food you ate today, or plan a meal.</p>
+  <div class="plate-total" data-plate-total aria-live="polite"></div>
+  <p><button type="button" class="link-button" data-clear hidden>Clear the list</button></p>
+  <p class="checker-private">Worked out in your browser. Nothing you enter is sent or saved.</p>
+</section>
+
+<div class="post-cta">
+  <h2>Packaged food has hidden calories</h2>
+  <p>The ZeroJunk app scans any barcode and flags sugar, refined flour and palm oil. Join the waiting list for the iPhone app.</p>
+  <form class="waitlist" action="/api/waitlist" method="post" data-waitlist-form>
+          <label class="visually-hidden" for="wl-email-calorie-calculator">Email address</label>
+          <input id="wl-email-calorie-calculator" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <input type="hidden" name="source" value="calorie-calculator">
+          <div class="wl-trap" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Join the waiting list</button>
+          <p class="wl-status" role="status" aria-live="polite"></p>
+        </form>
+</div>
+
+<h2>Calories in common Indian foods</h2>
+<p>Calories and macros for one typical serving.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Food</th><th>Serving</th><th>kcal</th><th>Protein (g)</th><th>Carbs (g)</th><th>Fat (g)</th></tr></thead>
+<tbody>
+<tr><td>Roti / chapati (whole wheat, no ghee)</td><td>1 medium roti (40 g)</td><td>106</td><td>3.6</td><td>20</td><td>1.2</td></tr>
+<tr><td>Plain paratha (with oil)</td><td>1 paratha (80 g)</td><td>256</td><td>5.2</td><td>36</td><td>10</td></tr>
+<tr><td>Aloo paratha</td><td>1 aloo paratha (120 g)</td><td>312</td><td>6.6</td><td>43</td><td>13</td></tr>
+<tr><td>Naan</td><td>1 naan (90 g)</td><td>261</td><td>8.1</td><td>45</td><td>5.1</td></tr>
+<tr><td>White rice (cooked)</td><td>1 cup (150 g)</td><td>195</td><td>4.1</td><td>42</td><td>0.4</td></tr>
+<tr><td>Veg pulao</td><td>1 plate (250 g)</td><td>375</td><td>7.5</td><td>60</td><td>11</td></tr>
+<tr><td>Chicken biryani</td><td>1 plate (300 g)</td><td>510</td><td>24</td><td>66</td><td>16</td></tr>
+<tr><td>Poha</td><td>1 plate (150 g)</td><td>248</td><td>4.5</td><td>40</td><td>7.5</td></tr>
+<tr><td>Upma</td><td>1 bowl (200 g)</td><td>280</td><td>7</td><td>40</td><td>10</td></tr>
+<tr><td>Idli</td><td>1 idli (40 g)</td><td>52</td><td>1.6</td><td>11</td><td>0.2</td></tr>
+<tr><td>Plain dosa</td><td>1 dosa (80 g)</td><td>134</td><td>3.1</td><td>23</td><td>3</td></tr>
+<tr><td>Masala dosa</td><td>1 masala dosa (180 g)</td><td>324</td><td>6.3</td><td>49</td><td>12</td></tr>
+<tr><td>Dal tadka (toor dal, cooked)</td><td>1 katori (150 g)</td><td>180</td><td>9</td><td>22</td><td>6</td></tr>
+<tr><td>Dal makhani</td><td>1 katori (150 g)</td><td>240</td><td>9</td><td>22</td><td>13</td></tr>
+<tr><td>Sambar</td><td>1 katori (150 g)</td><td>98</td><td>4.5</td><td>14</td><td>3</td></tr>
+<tr><td>Chole (chana masala)</td><td>1 katori (150 g)</td><td>225</td><td>9.8</td><td>27</td><td>9</td></tr>
+<tr><td>Rajma curry</td><td>1 katori (150 g)</td><td>195</td><td>9</td><td>24</td><td>6.8</td></tr>
+<tr><td>Palak paneer</td><td>1 katori (150 g)</td><td>234</td><td>10</td><td>7.5</td><td>18</td></tr>
+<tr><td>Paneer butter masala</td><td>1 katori (150 g)</td><td>345</td><td>12</td><td>12</td><td>28</td></tr>
+<tr><td>Mixed veg sabzi</td><td>1 katori (150 g)</td><td>135</td><td>3.8</td><td>14</td><td>7.5</td></tr>
+<tr><td>Chicken curry</td><td>1 katori (150 g)</td><td>225</td><td>21</td><td>6</td><td>14</td></tr>
+<tr><td>Egg curry</td><td>1 katori (2 eggs) (150 g)</td><td>210</td><td>12</td><td>6</td><td>15</td></tr>
+<tr><td>Fish curry</td><td>1 katori (150 g)</td><td>195</td><td>20</td><td>4.5</td><td>11</td></tr>
+<tr><td>Mutton curry</td><td>1 katori (150 g)</td><td>285</td><td>22</td><td>4.5</td><td>20</td></tr>
+<tr><td>Curd / dahi (whole milk)</td><td>1 katori (150 g)</td><td>92</td><td>5.2</td><td>7.1</td><td>4.9</td></tr>
+<tr><td>Toned milk (3% fat)</td><td>1 glass (250 ml) (250 g)</td><td>145</td><td>7.8</td><td>12</td><td>7.5</td></tr>
+<tr><td>Tea with milk and sugar</td><td>1 cup (150 ml) (150 g)</td><td>78</td><td>2.2</td><td>11</td><td>2.7</td></tr>
+<tr><td>Egg (whole, boiled)</td><td>1 egg (50 g)</td><td>78</td><td>6.3</td><td>0.6</td><td>5.3</td></tr>
+<tr><td>Banana</td><td>1 medium (118 g)</td><td>105</td><td>1.3</td><td>27</td><td>0.4</td></tr>
+<tr><td>Mango</td><td>1 cup sliced (165 g)</td><td>99</td><td>1.3</td><td>25</td><td>0.7</td></tr>
+<tr><td>Samosa</td><td>1 samosa (80 g)</td><td>240</td><td>4</td><td>26</td><td>14</td></tr>
+<tr><td>Pakora / bhajji</td><td>1 plate (100 g)</td><td>280</td><td>7</td><td>28</td><td>16</td></tr>
+<tr><td>Vada pav</td><td>1 vada pav (150 g)</td><td>292</td><td>6.8</td><td>39</td><td>12</td></tr>
+<tr><td>Gulab jamun</td><td>1 piece (40 g)</td><td>132</td><td>2</td><td>20</td><td>4.8</td></tr>
+<tr><td>Jalebi</td><td>2 pieces (50 g)</td><td>200</td><td>1.5</td><td>30</td><td>8.5</td></tr>
+<tr><td>Cream biscuits</td><td>3 biscuits (30 g)</td><td>144</td><td>1.8</td><td>21</td><td>6</td></tr>
+<tr><td>Potato chips</td><td>1 small pack (30 g)</td><td>161</td><td>2.1</td><td>16</td><td>10</td></tr>
+<tr><td>Instant noodles (dry, with tastemaker)</td><td>1 pack (70 g)</td><td>308</td><td>5.9</td><td>43</td><td>12</td></tr>
+<tr><td>Cola</td><td>1 can (300 ml) (300 g)</td><td>126</td><td>0</td><td>32</td><td>0</td></tr>
+<tr><td>Ghee</td><td>1 tsp (5 g)</td><td>44</td><td>0</td><td>0</td><td>5</td></tr>
+</tbody></table></div>
+
+<h2>How we estimate your daily calories</h2>
+<p>We use the Mifflin-St Jeor equation, which is the most widely used formula for resting energy needs, and multiply it by how active you are. To lose weight we take off about 500 kcal a day. To gain we add 300 kcal.</p>
+<p class="checker-note">Values are typical averages for home-style food. Recipes, oil and portion sizes vary, so treat every number as an estimate. General information, not medical advice.</p>
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>How many calories are in 1 roti?</summary><p>A medium whole wheat roti (about 40 g) without ghee has roughly 105 kcal. A teaspoon of ghee on top adds about 45 kcal.</p></details>
+<details><summary>How many calories are in a plate of rice?</summary><p>One cup of cooked white rice (about 150 g) has about 195 kcal. A full bowl of 200 g is about 260 kcal.</p></details>
+<details><summary>How many calories should I eat in a day?</summary><p>It depends on your age, height, weight and how active you are. Most adults need somewhere between 1,600 and 2,800 kcal. Fill in step 1 above for an estimate using the Mifflin-St Jeor equation.</p></details>
+<details><summary>How many calories do I need to lose weight?</summary><p>Eating about 500 kcal a day less than you burn usually leads to losing around 0.5 kg a week. The calculator does this when you choose 'Lose weight', but never goes below 1,200 kcal for women or 1,500 kcal for men.</p></details>
+<details><summary>Which Indian foods are highest in calories?</summary><p>Fried snacks and sweets: a samosa is about 240 kcal and two pieces of jalebi about 200 kcal. Ghee is about 45 kcal a teaspoon, so how much oil goes into a curry matters a lot.</p></details>
+<details><summary>How accurate is this calorie calculator?</summary><p>It's a good estimate, not an exact count. Home recipes vary a lot, especially in oil and ghee. For packaged food, the nutrition label on the pack is more accurate.</p></details>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many calories are in 1 roti?", "acceptedAnswer": {"@type": "Answer", "text": "A medium whole wheat roti (about 40 g) without ghee has roughly 105 kcal. A teaspoon of ghee on top adds about 45 kcal."}}, {"@type": "Question", "name": "How many calories are in a plate of rice?", "acceptedAnswer": {"@type": "Answer", "text": "One cup of cooked white rice (about 150 g) has about 195 kcal. A full bowl of 200 g is about 260 kcal."}}, {"@type": "Question", "name": "How many calories should I eat in a day?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your age, height, weight and how active you are. Most adults need somewhere between 1,600 and 2,800 kcal. Fill in step 1 above for an estimate using the Mifflin-St Jeor equation."}}, {"@type": "Question", "name": "How many calories do I need to lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "Eating about 500 kcal a day less than you burn usually leads to losing around 0.5 kg a week. The calculator does this when you choose 'Lose weight', but never goes below 1,200 kcal for women or 1,500 kcal for men."}}, {"@type": "Question", "name": "Which Indian foods are highest in calories?", "acceptedAnswer": {"@type": "Answer", "text": "Fried snacks and sweets: a samosa is about 240 kcal and two pieces of jalebi about 200 kcal. Ghee is about 45 kcal a teaspoon, so how much oil goes into a curry matters a lot."}}, {"@type": "Question", "name": "How accurate is this calorie calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It's a good estimate, not an exact count. Home recipes vary a lot, especially in oil and ghee. For packaged food, the nutrition label on the pack is more accurate."}}]}</script>
+<h2>More free tools</h2>
+<ul class="tool-links"><li><a href="/protein-calculator">Protein calculator</a></li><li><a href="/diet-chart">Diet chart generator</a></li><li><a href="/protein-powder-checker">Protein powder checker</a></li><li><a href="/ingredient-checker">Ingredient checker</a></li></ul>
+</div></div>
+<script defer src="/assets/foods.js"></script>
+<script defer src="/assets/nutrition.js"></script>
+<script defer src="/assets/plate.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="/" style="color:#fff"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+      <ul class="footer-links">
+        <li><a href="/ingredient-checker">Ingredient checker</a></li>
+        <li><a href="/protein-calculator">Protein calculator</a></li>
+        <li><a href="/calorie-calculator">Calorie calculator</a></li>
+        <li><a href="/diet-chart">Diet chart</a></li>
+        <li><a href="/protein-powder-checker">Protein powder checker</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/cookies">Cookie policy</a></li>
+        <li><button type="button" class="link-button" data-open-cookie-settings>Manage cookies</button></li>
+      </ul>
+    </div>
+    <p class="disclaimer">ZeroJunk scores are general information to help you compare packaged foods. They aren't medical or dietary advice. If you have allergies or a health condition, always read the product label and follow your doctor's advice.<br>
+    App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. © <span data-year>2026</span> ZeroJunk.</p>
+  </div>
+</footer>
+<script defer src="/assets/site-config.js"></script>
+<script defer src="/assets/site.js"></script>
+<script defer src="/assets/cookies.js"></script>
+</body>
+</html>

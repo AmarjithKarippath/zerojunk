@@ -111,7 +111,9 @@
       var li = el("li", "plate-row");
       var left = el("div");
       left.appendChild(el("strong", null, item.food.name));
-      var how = item.portion < 0 ? fmt(item.qty) + " g" : fmt(item.qty, 2) + " × " + item.food.portions[item.portion][0] + " (" + fmt(n.grams) + " g)";
+      var label = item.portion < 0 ? "" : item.food.portions[item.portion][0];
+      var how = item.portion < 0 ? fmt(item.qty) + " g"
+        : (item.qty === 1 ? label : fmt(item.qty, 2) + " × " + label.replace(/^1 /, "")) + " (" + fmt(n.grams) + " g)";
       left.appendChild(el("span", null, how));
       li.appendChild(left);
       li.appendChild(el("span", "plate-num", mode === "protein" ? g(n.protein) : fmt(n.kcal) + " kcal"));

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein calculator for Indian food: roti, dal, paneer, eggs · ZeroJunk</title>
+<meta name="description" content="Free protein calculator for Indian food. Add roti, dal, paneer, eggs, chicken and more to see your total protein and your daily target.">
+<meta name="theme-color" content="#ED2939">
+<meta property="og:title" content="Protein calculator for Indian food: roti, dal, paneer, eggs · ZeroJunk">
+<meta property="og:description" content="Free protein calculator for Indian food. Add roti, dal, paneer, eggs, chicken and more to see your total protein and your daily target.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zerojunk.co/protein-calculator">
+<meta property="og:image" content="https://www.zerojunk.co/assets/icon.svg">
+<link rel="canonical" href="https://www.zerojunk.co/protein-calculator">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/#how">How it works</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link" href="/contact">Contact</a>
+      <a class="btn btn-primary btn-small" href="/#waitlist"><span class="label-long">Join the waiting list</span><span class="label-short">Join waitlist</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page"><div class="narrow tool">
+<p class="eyebrow">Free tool</p>
+<h1>Protein calculator for Indian food</h1>
+<p class="lead">Add what you ate, from roti and dal to paneer, eggs and chicken, and see your total protein against your daily target.</p>
+<section class="tool-card" data-plate="protein">
+  <h2 class="tool-step">1. Your daily target <span>(optional)</span></h2>
+  <div class="tool-grid">
+    <label>Your weight (kg)<input type="number" inputmode="decimal" min="20" max="250" step="0.5" data-weight data-target-input placeholder="e.g. 65"></label>
+    <label>How active are you?<select data-level data-target-input>
+      <option value="general">Not very active (0.83 g per kg)</option>
+      <option value="active">Exercise most days (1.2 g per kg)</option>
+      <option value="muscle">Strength training to build muscle (1.6 g per kg)</option>
+    </select></label>
+  </div>
+  <p class="tool-target" data-target-out aria-live="polite"></p>
+
+  <h2 class="tool-step">2. Add what you ate</h2>
+  <div class="food-picker">
+    <label class="food-name">Food<input type="text" list="food-list" data-food autocomplete="off" placeholder="Type a food, e.g. paneer, dal, roti"></label>
+    <datalist id="food-list" data-food-list></datalist>
+    <label>Amount<select data-portion></select></label>
+    <label class="food-qty">How many<input type="number" inputmode="decimal" min="0.25" step="0.25" value="1" data-qty></label>
+    <button type="button" class="btn btn-primary" data-add>Add</button>
+  </div>
+  <p class="checker-meta" data-food-info aria-live="polite"></p>
+  <p class="quick-add">Quick add: <button type="button" class="chip" data-quick="egg|0|2">+ 2 eggs</button> <button type="button" class="chip" data-quick="paneer|0|1">+ 100 g paneer</button> <button type="button" class="chip" data-quick="dal|0|1">+ 1 katori dal</button> <button type="button" class="chip" data-quick="roti|0|2">+ 2 rotis</button> <button type="button" class="chip" data-quick="chicken-breast|0|1">+ 100 g chicken</button> <button type="button" class="chip" data-quick="soya-chunks|0|1">+ 30 g soya chunks</button> <button type="button" class="chip" data-quick="curd|0|1">+ 1 katori curd</button> <button type="button" class="chip" data-quick="toned-milk|0|1">+ 1 glass milk</button></p>
+
+  <ul class="plate-list" data-plate-list></ul>
+  <p class="checker-meta" data-empty>Nothing added yet. Add each food you ate today, or plan a meal.</p>
+  <div class="plate-total" data-plate-total aria-live="polite"></div>
+  <p><button type="button" class="link-button" data-clear hidden>Clear the list</button></p>
+  <p class="checker-private">Worked out in your browser. Nothing you enter is sent or saved.</p>
+</section>
+
+<div class="post-cta">
+  <h2>Know what's in packaged food too</h2>
+  <p>The ZeroJunk app scans a barcode and scores the product Good, Bad or Ugly. Join the waiting list for the iPhone app.</p>
+  <form class="waitlist" action="/api/waitlist" method="post" data-waitlist-form>
+          <label class="visually-hidden" for="wl-email-protein-calculator">Email address</label>
+          <input id="wl-email-protein-calculator" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <input type="hidden" name="source" value="protein-calculator">
+          <div class="wl-trap" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Join the waiting list</button>
+          <p class="wl-status" role="status" aria-live="polite"></p>
+        </form>
+</div>
+
+<h2>How much protein you need</h2>
+<p>ICMR-NIN's 2020 guidelines suggest <strong>0.83 g of protein per kg of body weight</strong> each day for healthy adults. The calculator uses 1.2 g per kg if you exercise most days, and 1.6 g per kg if you're training to build muscle, in line with sports nutrition guidance.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Your weight</th><th>Not very active</th><th>Exercise most days</th><th>Building muscle</th></tr></thead>
+<tbody>
+<tr><td>45 kg</td><td>37 g</td><td>54 g</td><td>72 g</td></tr><tr><td>55 kg</td><td>46 g</td><td>66 g</td><td>88 g</td></tr><tr><td>65 kg</td><td>54 g</td><td>78 g</td><td>104 g</td></tr><tr><td>75 kg</td><td>62 g</td><td>90 g</td><td>120 g</td></tr><tr><td>85 kg</td><td>71 g</td><td>102 g</td><td>136 g</td></tr>
+</tbody></table></div>
+
+<h2>Protein in Indian foods</h2>
+<p>Protein per 100 g and per typical serving, highest first.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Food</th><th>Per 100 g</th><th>Per serving</th></tr></thead>
+<tbody>
+<tr><td>Whey protein powder (typical)</td><td>78 g</td><td>1 scoop: 23 g</td></tr>
+<tr><td>Soya chunks (dry weight)</td><td>52 g</td><td>1 serving (dry): 16 g</td></tr>
+<tr><td>Chicken breast (cooked, no skin)</td><td>31 g</td><td>100 g: 31 g</td></tr>
+<tr><td>Peanuts</td><td>26 g</td><td>1 handful: 7.7 g</td></tr>
+<tr><td>Fish (cooked, lean)</td><td>23 g</td><td>1 piece: 23 g</td></tr>
+<tr><td>Almonds</td><td>21 g</td><td>10 almonds: 2.5 g</td></tr>
+<tr><td>Paneer</td><td>18 g</td><td>100 g: 18 g</td></tr>
+<tr><td>Mutton curry</td><td>15 g</td><td>1 katori: 22 g</td></tr>
+<tr><td>Chicken curry</td><td>14 g</td><td>1 katori: 21 g</td></tr>
+<tr><td>Oats (dry, rolled)</td><td>13 g</td><td>1 serving (dry): 5.3 g</td></tr>
+<tr><td>Fish curry</td><td>13 g</td><td>1 katori: 20 g</td></tr>
+<tr><td>Egg (whole, boiled)</td><td>13 g</td><td>1 egg: 6.3 g</td></tr>
+<tr><td>Whole wheat bread</td><td>12 g</td><td>1 slice: 3.5 g</td></tr>
+<tr><td>Egg white (boiled)</td><td>11 g</td><td>1 egg white: 3.6 g</td></tr>
+<tr><td>Roti / chapati (whole wheat, no ghee)</td><td>9 g</td><td>1 medium roti: 3.6 g</td></tr>
+<tr><td>Naan</td><td>9 g</td><td>1 naan: 8.1 g</td></tr>
+<tr><td>Chana / chickpeas (boiled)</td><td>8.9 g</td><td>1 cup: 14 g</td></tr>
+<tr><td>Rajma / kidney beans (boiled)</td><td>8.7 g</td><td>1 cup: 15 g</td></tr>
+<tr><td>Instant noodles (dry, with tastemaker)</td><td>8.5 g</td><td>1 pack: 6 g</td></tr>
+<tr><td>Chicken biryani</td><td>8 g</td><td>1 plate: 24 g</td></tr>
+<tr><td>Egg curry</td><td>8 g</td><td>1 katori (2 eggs): 12 g</td></tr>
+<tr><td>Paneer butter masala</td><td>8 g</td><td>1 katori: 12 g</td></tr>
+<tr><td>White bread</td><td>7.6 g</td><td>1 slice: 1.9 g</td></tr>
+<tr><td>Cornflakes</td><td>7.5 g</td><td>1 bowl (dry): 2.2 g</td></tr>
+<tr><td>Moong dal (cooked, plain)</td><td>7 g</td><td>1 katori: 10 g</td></tr>
+<tr><td>Palak paneer</td><td>7 g</td><td>1 katori: 10 g</td></tr>
+<tr><td>Plain paratha (with oil)</td><td>6.5 g</td><td>1 paratha: 5.2 g</td></tr>
+<tr><td>Chole (chana masala)</td><td>6.5 g</td><td>1 katori: 9.8 g</td></tr>
+<tr><td>Dal tadka (toor dal, cooked)</td><td>6 g</td><td>1 katori: 9 g</td></tr>
+<tr><td>Dal makhani</td><td>6 g</td><td>1 katori: 9 g</td></tr>
+<tr><td>Rajma curry</td><td>6 g</td><td>1 katori: 9 g</td></tr>
+<tr><td>Aloo paratha</td><td>5.5 g</td><td>1 aloo paratha: 6.6 g</td></tr>
+<tr><td>Idli</td><td>4 g</td><td>1 idli: 1.6 g</td></tr>
+<tr><td>Plain dosa</td><td>3.9 g</td><td>1 dosa: 3.1 g</td></tr>
+<tr><td>Upma</td><td>3.5 g</td><td>1 bowl: 7 g</td></tr>
+<tr><td>Masala dosa</td><td>3.5 g</td><td>1 masala dosa: 6.3 g</td></tr>
+<tr><td>Curd / dahi (whole milk)</td><td>3.5 g</td><td>1 katori: 5.2 g</td></tr>
+<tr><td>Toned milk (3% fat)</td><td>3.1 g</td><td>1 glass (250 ml): 7.8 g</td></tr>
+<tr><td>Veg pulao</td><td>3 g</td><td>1 plate: 7.5 g</td></tr>
+<tr><td>Poha</td><td>3 g</td><td>1 plate: 4.5 g</td></tr>
+<tr><td>Sambar</td><td>3 g</td><td>1 katori: 4.5 g</td></tr>
+<tr><td>Moong sprouts (raw)</td><td>3 g</td><td>1 cup: 3 g</td></tr>
+<tr><td>Full cream milk (6% fat)</td><td>3 g</td><td>1 glass (250 ml): 7.5 g</td></tr>
+</tbody></table></div>
+<p class="checker-note">Values are typical averages for home-style food. Recipes, oil and portion sizes vary, so treat every number as an estimate. General information, not medical advice.</p>
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>How much protein do I need in a day?</summary><p>For a healthy adult, ICMR-NIN recommends 0.83 g of protein per kg of body weight. That's about 54 g a day if you weigh 65 kg. If you exercise most days, aim nearer 1.2 g per kg, and 1.6 g per kg if you're strength training to build muscle.</p></details>
+<details><summary>Which Indian vegetarian foods are highest in protein?</summary><p>Per 100 g, soya chunks lead by far (about 52 g dry), then peanuts (26 g), paneer (18 g), and boiled chana and rajma (about 9 g). Dal, curd and milk add smaller amounts that build up across the day.</p></details>
+<details><summary>How much protein is in 1 roti?</summary><p>A medium whole wheat roti (about 40 g) has roughly 3.5 g of protein. Two rotis with a katori of dal give you about 16 g.</p></details>
+<details><summary>How much protein is in 1 egg?</summary><p>One boiled egg (about 50 g) has around 6.3 g of protein. Most of it is in the white, but the yolk carries about 40%.</p></details>
+<details><summary>How much protein is in 100 g of paneer?</summary><p>About 18 g. It also has around 21 g of fat, so 100 g of paneer is close to 265 kcal.</p></details>
+<details><summary>Is it hard to get enough protein on an Indian vegetarian diet?</summary><p>It's very doable, but you have to plan for it. Many Indian meals are mostly rice or roti. Adding dal, curd, paneer, chana, sprouts or soya to each meal usually closes the gap without supplements.</p></details>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much protein do I need in a day?", "acceptedAnswer": {"@type": "Answer", "text": "For a healthy adult, ICMR-NIN recommends 0.83 g of protein per kg of body weight. That's about 54 g a day if you weigh 65 kg. If you exercise most days, aim nearer 1.2 g per kg, and 1.6 g per kg if you're strength training to build muscle."}}, {"@type": "Question", "name": "Which Indian vegetarian foods are highest in protein?", "acceptedAnswer": {"@type": "Answer", "text": "Per 100 g, soya chunks lead by far (about 52 g dry), then peanuts (26 g), paneer (18 g), and boiled chana and rajma (about 9 g). Dal, curd and milk add smaller amounts that build up across the day."}}, {"@type": "Question", "name": "How much protein is in 1 roti?", "acceptedAnswer": {"@type": "Answer", "text": "A medium whole wheat roti (about 40 g) has roughly 3.5 g of protein. Two rotis with a katori of dal give you about 16 g."}}, {"@type": "Question", "name": "How much protein is in 1 egg?", "acceptedAnswer": {"@type": "Answer", "text": "One boiled egg (about 50 g) has around 6.3 g of protein. Most of it is in the white, but the yolk carries about 40%."}}, {"@type": "Question", "name": "How much protein is in 100 g of paneer?", "acceptedAnswer": {"@type": "Answer", "text": "About 18 g. It also has around 21 g of fat, so 100 g of paneer is close to 265 kcal."}}, {"@type": "Question", "name": "Is it hard to get enough protein on an Indian vegetarian diet?", "acceptedAnswer": {"@type": "Answer", "text": "It's very doable, but you have to plan for it. Many Indian meals are mostly rice or roti. Adding dal, curd, paneer, chana, sprouts or soya to each meal usually closes the gap without supplements."}}]}</script>
+<h2>More free tools</h2>
+<ul class="tool-links"><li><a href="/calorie-calculator">Calorie calculator</a></li><li><a href="/diet-chart">Diet chart generator</a></li><li><a href="/protein-powder-checker">Protein powder checker</a></li><li><a href="/ingredient-checker">Ingredient checker</a></li></ul>
+</div></div>
+<script defer src="/assets/foods.js"></script>
+<script defer src="/assets/nutrition.js"></script>
+<script defer src="/assets/plate.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="/" style="color:#fff"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+      <ul class="footer-links">
+        <li><a href="/ingredient-checker">Ingredient checker</a></li>
+        <li><a href="/protein-calculator">Protein calculator</a></li>
+        <li><a href="/calorie-calculator">Calorie calculator</a></li>
+        <li><a href="/diet-chart">Diet chart</a></li>
+        <li><a href="/protein-powder-checker">Protein powder checker</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/cookies">Cookie policy</a></li>
+        <li><button type="button" class="link-button" data-open-cookie-settings>Manage cookies</button></li>
+      </ul>
+    </div>
+    <p class="disclaimer">ZeroJunk scores are general information to help you compare packaged foods. They aren't medical or dietary advice. If you have allergies or a health condition, always read the product label and follow your doctor's advice.<br>
+    App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. © <span data-year>2026</span> ZeroJunk.</p>
+  </div>
+</footer>
+<script defer src="/assets/site-config.js"></script>
+<script defer src="/assets/site.js"></script>
+<script defer src="/assets/cookies.js"></script>
+</body>
+</html>

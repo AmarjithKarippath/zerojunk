@@ -319,3 +319,66 @@ th { background: var(--surface); }
 .flag-ugly { border-left-color: var(--ugly); } .flag-bad { border-left-color: var(--bad); }
 .flag-ok { border-left-color: #F2C230; } .flag-good { border-left-color: var(--good); background: var(--good-soft); }
 .checker-clean { padding: 12px 16px; border-radius: 12px; background: var(--good-soft); }
+
+/* Free tools: protein and calorie calculators, diet chart, protein powder checker */
+.tool-card { margin: 24px 0 32px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.tool-card h2.tool-step { font-size: 1.15rem; margin: 0 0 12px; }
+.tool-card h2.tool-step:not(:first-child) { margin-top: 26px; }
+.tool-step span { color: var(--ink-soft); font-weight: 400; font-size: 0.95rem; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 16px; }
+.tool-card label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.93rem; }
+.tool-card .tool-wide { margin-bottom: 12px; }
+.tool-card .tool-grid + .tool-wide { margin-top: 12px; }
+.tool-card input, .tool-card select, .tool-card textarea { font: inherit; font-weight: 400; font-size: 1rem; padding: 11px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--cream); color: var(--ink); width: 100%; min-width: 0; }
+.tool-card textarea { resize: vertical; }
+.tool-card input:focus, .tool-card select:focus, .tool-card textarea:focus { outline: none; border-color: var(--brand); background: var(--surface); }
+.tool-target { font-weight: 700; margin: 12px 0 0; min-height: 1.6em; }
+.food-picker { display: grid; grid-template-columns: 2fr 1.4fr 0.7fr auto; gap: 12px; align-items: end; }
+.food-picker .btn { height: 48px; }
+@media (max-width: 640px) { .food-picker { grid-template-columns: 1fr 1fr; } .food-picker .food-name { grid-column: 1 / -1; } .food-picker .btn { grid-column: 1 / -1; } }
+.quick-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.92rem; color: var(--ink-soft); }
+.chip { font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--blush); color: var(--ink); cursor: pointer; }
+.chip:hover { border-color: var(--brand); }
+.page .plate-list, .page .tool-links, .page .flags { list-style: none; padding: 0; }
+.plate-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.page .plate-row, .page .tool-links li { margin: 0; }
+.plate-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 12px; background: var(--blush); }
+.plate-row > div { flex: 1; min-width: 0; }
+.plate-row strong { display: block; } .plate-row span { color: var(--ink-soft); font-size: 0.9rem; }
+.plate-row .plate-num { color: var(--ink); font-weight: 700; white-space: nowrap; font-size: 1rem; }
+.plate-remove { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: var(--ink-soft); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.plate-remove:hover { background: var(--brand-soft); color: var(--brand-dark); }
+.plate-total { margin-top: 20px; }
+.plate-big { display: flex; align-items: baseline; gap: 8px; }
+.plate-big-num { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.plate-big-unit { color: var(--ink-soft); font-weight: 600; }
+.meter { height: 12px; border-radius: 999px; background: var(--brand-soft); overflow: hidden; margin: 14px 0 8px; }
+.meter span { display: block; height: 100%; border-radius: 999px; background: var(--good); transition: width 0.4s ease; }
+.meter span.over { background: var(--bad); }
+.plate-note { color: var(--ink-soft); font-size: 0.93rem; margin: 0 0 8px; }
+.plate-macros { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 16px 0 12px; }
+.plate-macros div { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.plate-macros dt { color: var(--ink-soft); font-size: 0.82rem; }
+.plate-macros dd { margin: 0; font-weight: 700; font-size: 1.1rem; }
+.macro-split { display: flex; gap: 2px; height: 12px; margin: 8px 0; }
+.macro-split span { border-radius: 4px; min-width: 2px; }
+.ms-p { background: var(--good); } .ms-c { background: #F2C230; } .ms-f { background: var(--bad); }
+.tool-warning { padding: 14px 18px; border-radius: 14px; background: #FFF6DB; border-left: 6px solid #F2C230; margin: 8px 0 0; }
+.tool-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+.tool-links a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; font-weight: 600; }
+.diet-result { margin: 8px 0 36px; scroll-margin-top: 90px; }
+.diet-head p { color: var(--ink-soft); }
+.diet-actions { margin-bottom: 18px; }
+.diet-week { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.diet-day { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); break-inside: avoid; }
+.diet-day h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+.diet-day h3 span, .diet-meal-name span { color: var(--ink-soft); font-size: 0.85rem; font-weight: 400; }
+.diet-meal { padding: 8px 0; border-top: 1px solid var(--line); }
+.diet-meal-name { display: flex; justify-content: space-between; font-weight: 700; margin: 0 0 2px; }
+.diet-meal ul { margin: 0; padding-left: 18px; font-size: 0.95rem; }
+.powder-compare { margin: 0 0 32px; }
+@media print {
+  .site-header, .site-footer, .post-cta, .tool-card, .tool-warning, .faq, .tool-links, .diet-actions, .page > .narrow > :not(.diet-result):not(h1) { display: none !important; }
+  .diet-day { box-shadow: none; }
+  .diet-week { grid-template-columns: 1fr 1fr; }
+}

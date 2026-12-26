@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein powder checker: protein %, sweeteners &amp; amino spiking · ZeroJunk</title>
+<meta name="description" content="Free protein powder checker. See how much of each scoop is protein, spot sugar, maltodextrin, sucralose and amino spiking, and compare cost per 100 g protein.">
+<meta name="theme-color" content="#ED2939">
+<meta property="og:title" content="Protein powder checker: protein %, sweeteners &amp; amino spiking · ZeroJunk">
+<meta property="og:description" content="Free protein powder checker. See how much of each scoop is protein, spot sugar, maltodextrin, sucralose and amino spiking, and compare cost per 100 g protein.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zerojunk.co/protein-powder-checker">
+<meta property="og:image" content="https://www.zerojunk.co/assets/icon.svg">
+<link rel="canonical" href="https://www.zerojunk.co/protein-powder-checker">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="/#how">How it works</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link" href="/contact">Contact</a>
+      <a class="btn btn-primary btn-small" href="/#waitlist"><span class="label-long">Join the waiting list</span><span class="label-short">Join waitlist</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page"><div class="narrow tool">
+<p class="eyebrow">Free tool</p>
+<h1>Protein powder checker</h1>
+<p class="lead">Enter what's on the label to see how much of each scoop is really protein, spot sugar, fillers, artificial sweeteners and amino spiking, and work out the cost per 100 g of protein.</p>
+
+<form class="tool-card" data-powder>
+  <label class="tool-wide">Name (optional)<input name="name" type="text" maxlength="60" placeholder="So you can compare a few"></label>
+  <div class="tool-grid">
+    <label>Serving size (g)<input name="serving" type="number" inputmode="decimal" min="1" step="0.1" placeholder="e.g. 33" required></label>
+    <label>Protein per serving (g)<input name="protein" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 24" required></label>
+    <label>Sugar per serving (g)<input name="sugar" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 1.5"></label>
+    <label>Pack price (₹)<input name="price" type="number" inputmode="decimal" min="0" placeholder="e.g. 3000"></label>
+    <label>Pack weight (g)<input name="pack" type="number" inputmode="decimal" min="0" placeholder="e.g. 1000"></label>
+  </div>
+  <label class="tool-wide">Ingredients<textarea name="ingredients" rows="4" spellcheck="false" placeholder="e.g. Whey protein concentrate, cocoa powder, maltodextrin, sweetener (955)…"></textarea></label>
+  <div class="cta-row"><button class="btn btn-primary" type="submit">Check this powder</button></div>
+  <p class="checker-examples">Try an example:
+    <button type="button" class="link-button" data-powder-example="{&quot;name&quot;: &quot;Example A (whey isolate)&quot;, &quot;serving&quot;: &quot;32&quot;, &quot;protein&quot;: &quot;27&quot;, &quot;sugar&quot;: &quot;1&quot;, &quot;price&quot;: &quot;3300&quot;, &quot;pack&quot;: &quot;1000&quot;, &quot;ingredients&quot;: &quot;Whey protein isolate, cocoa powder, natural flavour, thickener (415), stevia (960)&quot;}">clean whey isolate</button> ·
+    <button type="button" class="link-button" data-powder-example="{&quot;name&quot;: &quot;Example B (budget blend)&quot;, &quot;serving&quot;: &quot;40&quot;, &quot;protein&quot;: &quot;22&quot;, &quot;sugar&quot;: &quot;6&quot;, &quot;price&quot;: &quot;2400&quot;, &quot;pack&quot;: &quot;1000&quot;, &quot;ingredients&quot;: &quot;Protein blend (whey protein concentrate, soy protein isolate), maltodextrin, sugar, cocoa powder, glycine, taurine, thickener (466), sweeteners (955, 950), artificial flavour, colour (150d)&quot;}">budget blend</button>
+  </p>
+  <p class="checker-private">Checked in your browser. Nothing you enter is sent or saved.</p>
+</form>
+
+<section class="checker-result" data-powder-result hidden aria-live="polite"></section>
+<section class="powder-compare" data-powder-compare hidden></section>
+
+<div class="post-cta">
+  <h2>Scan it instead of typing it</h2>
+  <p>The ZeroJunk app scans a barcode and reads the label for you. Join the waiting list for the iPhone app.</p>
+  <form class="waitlist" action="/api/waitlist" method="post" data-waitlist-form>
+          <label class="visually-hidden" for="wl-email-protein-powder-checker">Email address</label>
+          <input id="wl-email-protein-powder-checker" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <input type="hidden" name="source" value="protein-powder-checker">
+          <div class="wl-trap" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Join the waiting list</button>
+          <p class="wl-status" role="status" aria-live="polite"></p>
+        </form>
+</div>
+
+<h2>What the checker looks for</h2>
+<ul>
+  <li><strong>Protein per scoop.</strong> Protein divided by serving size. Good whey concentrates reach 70–80%, isolates 85–90%. Under 50% and it's closer to a mass gainer or a drink mix.</li>
+  <li><strong>Sugar and fillers.</strong> Sugar, dextrose and maltodextrin add carbs and bulk you're paying protein prices for.</li>
+  <li><strong>Sweeteners.</strong> Sucralose and acesulfame K are flagged as ones to watch, aspartame more strongly. Stevia and monk fruit count in its favour.</li>
+  <li><strong>Amino spiking.</strong> Added glycine, taurine, glutamine, arginine or creatine can inflate a protein figure measured by nitrogen.</li>
+  <li><strong>Proprietary blends and dyes.</strong> Hidden ratios and synthetic colours.</li>
+  <li><strong>Value.</strong> Price per 100 g of actual protein, so different scoop sizes compare fairly.</li>
+</ul>
+<p class="checker-note">This checks what the label says. It can't tell whether a tub is fake or whether the label is accurate. General information, not medical advice.</p>
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>How do I check if a protein powder is good?</summary><p>Look at three things: how much of each scoop is protein (70% or more is good, 85%+ is typical of an isolate), what else is in it (sugar, maltodextrin, artificial sweeteners), and whether the protein number might be padded with added amino acids.</p></details>
+<details><summary>What is amino spiking?</summary><p>Some labs estimate protein by measuring nitrogen. Cheap amino acids like glycine and taurine contain nitrogen, so adding them makes the protein number look higher without adding complete protein. If you see them in the ingredients, ask the brand whether the protein figure includes them.</p></details>
+<details><summary>How do I check if my whey protein is fake?</summary><p>You can't fully check at home. Buy from the brand or an authorised seller, check the FSSAI licence number on the pack, scan the authenticity code if there is one, and look for a recent third-party lab report. This checker shows whether the label itself adds up.</p></details>
+<details><summary>Whey concentrate or isolate: which is better?</summary><p>Isolate is more filtered, so it has more protein per scoop (about 85–90%) and less lactose. Concentrate is usually 70–80% protein and cheaper. Both are fine if the label is clean.</p></details>
+<details><summary>Is sucralose in protein powder bad?</summary><p>Sucralose is approved as safe in India, the US and the EU. Some studies suggest it may affect gut bacteria, so we mark it as one to watch rather than a dealbreaker. Stevia and monk fruit are gentler options.</p></details>
+<details><summary>How is cost per 100 g of protein worked out?</summary><p>We work out how many servings are in the pack, multiply by the protein in each serving, and divide the price by that. It's the fairest way to compare powders with different scoop sizes.</p></details>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check if a protein powder is good?", "acceptedAnswer": {"@type": "Answer", "text": "Look at three things: how much of each scoop is protein (70% or more is good, 85%+ is typical of an isolate), what else is in it (sugar, maltodextrin, artificial sweeteners), and whether the protein number might be padded with added amino acids."}}, {"@type": "Question", "name": "What is amino spiking?", "acceptedAnswer": {"@type": "Answer", "text": "Some labs estimate protein by measuring nitrogen. Cheap amino acids like glycine and taurine contain nitrogen, so adding them makes the protein number look higher without adding complete protein. If you see them in the ingredients, ask the brand whether the protein figure includes them."}}, {"@type": "Question", "name": "How do I check if my whey protein is fake?", "acceptedAnswer": {"@type": "Answer", "text": "You can't fully check at home. Buy from the brand or an authorised seller, check the FSSAI licence number on the pack, scan the authenticity code if there is one, and look for a recent third-party lab report. This checker shows whether the label itself adds up."}}, {"@type": "Question", "name": "Whey concentrate or isolate: which is better?", "acceptedAnswer": {"@type": "Answer", "text": "Isolate is more filtered, so it has more protein per scoop (about 85–90%) and less lactose. Concentrate is usually 70–80% protein and cheaper. Both are fine if the label is clean."}}, {"@type": "Question", "name": "Is sucralose in protein powder bad?", "acceptedAnswer": {"@type": "Answer", "text": "Sucralose is approved as safe in India, the US and the EU. Some studies suggest it may affect gut bacteria, so we mark it as one to watch rather than a dealbreaker. Stevia and monk fruit are gentler options."}}, {"@type": "Question", "name": "How is cost per 100 g of protein worked out?", "acceptedAnswer": {"@type": "Answer", "text": "We work out how many servings are in the pack, multiply by the protein in each serving, and divide the price by that. It's the fairest way to compare powders with different scoop sizes."}}]}</script>
+<h2>More free tools</h2>
+<ul class="tool-links"><li><a href="/protein-calculator">Protein calculator</a></li><li><a href="/calorie-calculator">Calorie calculator</a></li><li><a href="/diet-chart">Diet chart generator</a></li><li><a href="/ingredient-checker">Ingredient checker</a></li></ul>
+</div></div>
+<script defer src="/assets/powder.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="/" style="color:#fff"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
+      <ul class="footer-links">
+        <li><a href="/ingredient-checker">Ingredient checker</a></li>
+        <li><a href="/protein-calculator">Protein calculator</a></li>
+        <li><a href="/calorie-calculator">Calorie calculator</a></li>
+        <li><a href="/diet-chart">Diet chart</a></li>
+        <li><a href="/protein-powder-checker">Protein powder checker</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/cookies">Cookie policy</a></li>
+        <li><button type="button" class="link-button" data-open-cookie-settings>Manage cookies</button></li>
+      </ul>
+    </div>
+    <p class="disclaimer">ZeroJunk scores are general information to help you compare packaged foods. They aren't medical or dietary advice. If you have allergies or a health condition, always read the product label and follow your doctor's advice.<br>
+    App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. © <span data-year>2026</span> ZeroJunk.</p>
+  </div>
+</footer>
+<script defer src="/assets/site-config.js"></script>
+<script defer src="/assets/site.js"></script>
+<script defer src="/assets/cookies.js"></script>
+</body>
+</html>

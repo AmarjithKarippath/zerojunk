@@ -53,6 +53,10 @@ FOOTER = '''
       <a class="brand" href="/" style="color:#fff"><img src="/assets/icon.svg" alt="" width="36" height="36">ZeroJunk</a>
       <ul class="footer-links">
         <li><a href="/ingredient-checker">Ingredient checker</a></li>
+        <li><a href="/protein-calculator">Protein calculator</a></li>
+        <li><a href="/calorie-calculator">Calorie calculator</a></li>
+        <li><a href="/diet-chart">Diet chart</a></li>
+        <li><a href="/protein-powder-checker">Protein powder checker</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
@@ -97,11 +101,13 @@ def icon(d):
 # ---------------------------------------------------------------- blog
 import blog
 BLOG_POSTS = blog.build(page, waitlist_form, SITE)
+import tools_pages
+TOOL_PAGES = tools_pages.build(page, waitlist_form, OUT)
 BLOG_CARDS = "\n".join(f'''      <article class="card post-card"><h3><a href="{p}">{t}</a></h3><p>{d}</p><p class="post-meta">{m} min read</p></article>''' for p, t, d, m in BLOG_POSTS)
 
 # ---------------------------------------------------------------- sitemap
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
-    urls = ["/", "/ingredient-checker", "/blog/"] + [p for p, *_ in BLOG_POSTS] + ["/about", "/contact", "/privacy", "/terms", "/cookies"]
+    urls = ["/", "/ingredient-checker"] + TOOL_PAGES + ["/blog/"] + [p for p, *_ in BLOG_POSTS] + ["/about", "/contact", "/privacy", "/terms", "/cookies"]
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write("".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-23</lastmod></url>\n" for u in urls))
     f.write("</urlset>\n")

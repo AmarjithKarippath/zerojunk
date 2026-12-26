@@ -110,19 +110,44 @@
         var meal = sizeMeal(pool[d % pool.length][1], opts.kcal * s[2]);
         return { slot: s[0], label: s[1], items: meal.items, total: meal.total };
       });
-      return { day: day, meals: meals, total: ZJ.sum(meals.map(function (m) { return m.total; })) };
+      // Big targets: portions are capped at everyday sizes, so top up the snacks with simple extras.
+      var extras = [["toned-milk", 0, "evening"], ["banana", 0, "mid"], ["peanuts", 0, "evening"], ["roti", 0, "lunch"], ["roti", 0, "dinner"], ["almonds", 0, "mid"]];
+      var total = ZJ.sum(meals.map(function (m) { return m.total; }));
+      for (var x = 0; x < extras.length && total.kcal < opts.kcal * 0.95; x++) {
+        var e = extras[x], meal = meals.filter(function (m) { return m.slot === e[2]; })[0];
+        var have = meal.items.filter(function (it) { return it.id === e[0] && it.portion === e[1]; })[0];
+        if (have) { have.qty += 1; have.n = ZJ.amount(have.id, have.portion, have.qty); }
+        else meal.items.push({ id: e[0], portion: e[1], qty: 1, n: ZJ.amount(e[0], e[1], 1) });
+        meal.total = ZJ.sum(meal.items.map(function (it) { return it.n; }));
+        total = ZJ.sum(meals.map(function (m) { return m.total; }));
+      }
+      return { day: day, meals: meals, total: total };
     });
   }
 
   function shortName(food) { return food.name.replace(/\s*\(.*\)$/, ""); }
+  function frac(q) {
+    var whole = Math.floor(q), rest = Math.round((q - whole) * 4) / 4;
+    var f = { 0.25: "¼", 0.5: "½", 0.75: "¾" }[rest] || "";
+    return whole ? String(whole) + f : (f || "0");
+  }
+  function plural(text) {
+    // "medium roti" -> "medium rotis", "glass (250 ml)" -> "glasses (250 ml)"; sizes stay as they are.
+    return text.replace(/^([^(]*?)([a-z]+)(\s*\(.*\))?$/, function (m, pre, word, tail) {
+      if (/^(medium|small|large)$/.test(word) || /[^s]s$/.test(word)) return m;
+      return pre + word + (/(sh|ch|x|ss)$/.test(word) ? "es" : "s") + (tail || "");
+    });
+  }
   function amountText(item) {
-    var food = ZJ.food(item.id), label = food.portions[item.portion][0];
-    var q = String(ZJ.round(item.qty, 2));
-    if (/^1 /.test(label)) return label.replace(/^1 /, q + " ");
-    return q === "1" ? label : q + " × " + label;
+    var food = ZJ.food(item.id), p = food.portions[item.portion], label = p[0], q = item.qty;
+    if (/serving/.test(label)) return Math.round(p[1] * q) + " g" + (/dry/.test(label) ? " (dry)" : "");
+    var m = label.match(/^(\d+(?:\.\d+)?) (.*)$/);
+    if (!m || /^(g|ml)\b/.test(m[2])) return q === 1 ? label : frac(q) + " × " + label;
+    var n = Number(m[1]) * q;
+    return frac(n) + " " + (n > 1 ? plural(m[2]) : m[2]);
   }
 
-  var api = { plan: plan, sizeMeal: sizeMeal, amountText: amountText, shortName: shortName, MEALS: MEALS, SLOTS: SLOTS };
+  var api = { plan: plan, sizeMeal: sizeMeal, amountText: amountText, frac: frac, shortName: shortName, MEALS: MEALS, SLOTS: SLOTS };
   root.ZeroJunkDiet = api;
   if (typeof module !== "undefined") module.exports = api;
 
@@ -196,7 +221,10 @@
         mh.appendChild(el("span", null, fmt(m.total.kcal) + " kcal"));
         block.appendChild(mh);
         var ul = el("ul");
-        m.items.forEach(function (it) { ul.appendChild(el("li", null, shortName(ZJ.food(it.id)) + ": " + amountText(it))); });
+        m.items.forEach(function (it) {
+          var name = shortName(ZJ.food(it.id)), amt = amountText(it);
+          ul.appendChild(el("li", null, amt.toLowerCase().indexOf(name.toLowerCase().replace(/s$/, "")) >= 0 ? amt : name + ": " + amt));
+        });
         block.appendChild(ul);
         card.appendChild(block);
       });

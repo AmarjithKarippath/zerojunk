@@ -18,6 +18,10 @@ A static site (plain HTML, CSS and JavaScript, no build step) for the ZeroJunk f
 | Terms of use | `terms.html` | `/terms` |
 | Cookie policy | `cookies.html` | `/cookies` |
 | Ingredient checker | `ingredient-checker.html` | `/ingredient-checker` |
+| Protein calculator | `protein-calculator.html` | `/protein-calculator` |
+| Calorie calculator | `calorie-calculator.html` | `/calorie-calculator` |
+| Diet chart generator | `diet-chart.html` | `/diet-chart` |
+| Protein powder checker | `protein-powder-checker.html` | `/protein-powder-checker` |
 | Blog | `blog/` | `/blog/` |
 | Manage cookies | dialog in `assets/cookies.js` | "Manage cookies" in every footer and on `/cookies` |
 | Admin dashboard (private) | `server/admin.html` | `/admin` |
@@ -31,6 +35,21 @@ cd /Users/amar/nojunk_store && python3 tools/build_site.py website
 ```
 
 Contact email, store links, operator name, address and governing law are in `assets/site-config.js` and in `build_site.py`.
+
+## Free tools
+All five tools run in the visitor's browser. Nothing they type is sent or saved, so they need no server code. Each page has a waiting-list form tagged with the tool's name, so the admin dashboard shows which tool brought each sign-up.
+
+| Tool | Page built by | Script |
+|---|---|---|
+| Ingredient checker | `build_site.py` | `assets/checker.js` |
+| Protein calculator, calorie calculator | `../tools/tools_pages.py` | `assets/plate.js` |
+| Diet chart generator | `../tools/tools_pages.py` | `assets/diet.js` (meal templates are at the top) |
+| Protein powder checker | `../tools/tools_pages.py` | `assets/powder.js` |
+
+- **Food data** for the calculators and diet chart lives in `../tools/foods.json`: per 100 g kcal, protein, carbs, fat and fibre, plus everyday portions. The build turns it into `assets/foods.js`, so don't edit that file by hand. Add a food to the JSON and rebuild. The values are typical averages (USDA FoodData Central for plain foods, typical recipes for dishes). **Have a nutritionist review them before promoting the tools.**
+- **Shared formulas** are in `assets/nutrition.js`: protein target (ICMR-NIN 0.83 g/kg, 1.2 active, 1.6 muscle) and daily calories (Mifflin-St Jeor × activity, −500 to lose with a 1,200/1,500 kcal floor, +300 to gain).
+- **The diet chart** is for healthy adults only. The page says so in a warning box. Keep that box if you edit the page.
+- **The protein powder checker** names no brands. Don't add real brand comparisons without legal advice.
 
 ## Hosting (Cloudflare)
 The site is served at **www.zerojunk.co** and **zerojunk.co**. Settings are in `wrangler.jsonc`.
